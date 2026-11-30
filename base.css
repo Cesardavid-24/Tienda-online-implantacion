@@ -1,0 +1,249 @@
+/* =========================================================
+   BODYLOVEU-ESTILOS GLOBALES DE MARCA
+   (Paleta de colores, Tipografia, Logo, Header y Footer)
+   ========================================================= */
+
+:root {
+  /* Paleta oficial bodyloveu */
+  --rosa-bodyloveu: #FC4C94;
+  --rosa-petalo: #FFDFEC;
+  --fucsia-profundo: #D71E6A;
+  --vino-bodyloveu: #8E1046;
+  --ciruela: #3B1A2A;
+  --blanco: #FFFFFF;
+
+  /* Superficies suaves y bordes */
+  --superficie-tarjeta: #FFF7FA;
+  --superficie-media: #FFEBF3;
+  --borde-suave: #F3C4D8;
+
+  /* Tipografías */
+  --font-display: 'League Spartan', sans-serif;
+  --font-body: 'Quicksand', sans-serif;
+
+  /* Radios y sombras base */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 28px rgba(59, 26, 42, 0.08);
+  --shadow-hover: 0 16px 36px rgba(142, 16, 70, 0.14);
+}
+
+/* Reset y base tipográfica */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--blanco);
+  color: var(--ciruela);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin-inline: auto;
+}
+
+/* =========================================================
+   HEADER (BARRA SUPERIOR)
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background-color: var(--ciruela);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 223, 236, 0.16);
+  transform: translateY(0);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.site-header--hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+
+.header__inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header__brand-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   LOGO BODYLOVEU
+   ========================================================= */
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+  color: var(--blanco);
+}
+
+.brand-logo__word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+  color: var(--blanco);
+}
+
+.brand-logo__u {
+  color: var(--rosa-petalo);
+}
+
+.brand-logo__heart {
+  color: var(--rosa-bodyloveu);
+  font-size: 0.95rem;
+  margin-left: 2px;
+  vertical-align: top;
+}
+
+.brand-logo__tag {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--rosa-bodyloveu);
+  margin-top: 3px;
+}
+
+/* =========================================================
+   NAVEGACIÓN, BUSCADOR E ÍCONOS DEL HEADER
+   ========================================================= */
+.nav-link {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--rosa-petalo);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--rosa-bodyloveu);
+}
+
+.nav-link--catalog {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 223, 236, 0.24);
+}
+
+.nav-link--catalog:hover {
+  background-color: var(--rosa-bodyloveu);
+  border-color: var(--rosa-bodyloveu);
+  color: var(--blanco);
+}
+
+.header__search {
+  flex: 1;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  background-color: var(--blanco);
+  border-radius: var(--radius-pill);
+  padding: 4px 6px 4px 16px;
+  border: 1px solid var(--borde-suave);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ciruela);
+}
+
+.search-input::placeholder {
+  color: rgba(59, 26, 42, 0.55);
+}
+
+.search-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--rosa-bodyloveu);
+  color: var(--blanco);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.search-btn:hover {
+  background-color: var(--fucsia-profundo);
+  transform: scale(1.04);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--rosa-petalo);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 223, 236, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--rosa-bodyloveu);
+  }
