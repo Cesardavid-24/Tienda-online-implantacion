@@ -40,13 +40,13 @@
       </form>
 
       <div class="header__actions" aria-label="Acciones de usuario y tienda">
-        <button type="button" class="icon-btn" aria-label="Iniciar sesión" title="Iniciar sesión">
+        <button type="button" class="icon-btn" aria-label="Carrito de compras" title="Carrito">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 21a8 8 0 0 0-16 0"></path>
-            <circle cx="12" cy="7" r="4"></circle>
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
         </button>
-      </div>
 
         <button type="button" class="icon-btn" aria-label="Favoritos" title="Favoritos">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -54,83 +54,29 @@
           </svg>
         </button>
 
-        <button type="button" class="icon-btn" aria-label="Carrito de compras" title="Carrito">
+        <button type="button" class="icon-btn" aria-label="Iniciar sesión" title="Iniciar sesión">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-            <path d="M3 6h18"></path>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
+            <circle cx="12" cy="7" r="4"></circle>
           </svg>
         </button>
     </div>
   </header>
 
   <main id="inicio">
-    <!-- Hero / Encabezado principal del dashboard -->
-    <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <span class="badge">VENTAS ONLINE · BARQUISIMETO</span>
-          <h1 class="hero__title">Vestidos que abrazan tu cuerpo.</h1>
-          <p class="hero__text">
-            Fábrica venezolana de vestidos ajustados en tela elástica. Compra al detal o arma tu pedido al mayor en tallas S, M y L a tasa BCV.
-          </p>
-          <div class="hero__cta-group">
-            <a href="#catalogo" class="btn btn--primary">Ver catálogo 2026</a>
-            <a href="#condiciones" class="btn btn--secondary">Guía de tallas y envíos</a>
-          </div>
-        </div>
-
-        <aside class="kpi-panel" aria-label="Resumen de tienda">
-          <div class="kpi-card">
-            <span class="kpi-card__label">Precio detal</span>
-            <strong class="kpi-card__value">$15</strong>
-            <span class="kpi-card__meta">Tasa BCV · Tallas S, M, L</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-card__label">Precio mayor</span>
-            <strong class="kpi-card__value">$11,5</strong>
-            <span class="kpi-card__meta">Ideal para revendedoras</span>
-          </div>
-          <div class="kpi-card kpi-card--wide">
-            <span class="kpi-card__label">Producción y colores</span>
-            <strong class="kpi-card__value">8 Modelos · 8 Colores</strong>
-            <span class="kpi-card__meta">Fabricación bajo pedido desde Barquisimeto</span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
     <!-- Filtros visuales estáticos (listos para activar con JS) -->
     <section id="catalogo" class="catalog-section">
-      <div class="container">
+    <div class="container">
         <div class="section-header">
-          <div>
-            <span class="section-kicker">COLECCIÓN 2026</span>
-            <h2 class="section-title">Catálogo de vestidos</h2>
-          </div>
-          <p class="section-subtitle">8 referencias ajustadas · Punto elástico · Precios a tasa BCV</p>
+         <h2 class="section-title">Catálogo</h2>
         </div>
+    </div>
 
-        <div class="filters-bar" aria-label="Filtros del catálogo">
-          <div class="filter-group">
-            <span class="filter-label">Estilo:</span>
-            <button type="button" class="chip chip--active">Todos (8)</button>
-            <button type="button" class="chip">Maxi</button>
-            <button type="button" class="chip">Midi</button>
-            <button type="button" class="chip">Sirena</button>
-          </div>
-
-          <div class="filter-group">
-            <span class="filter-label">Color:</span>
-            <button type="button" class="swatch-filter swatch-filter--active" title="Todos los colores">Todos</button>
-            <button type="button" class="swatch-dot" style="--swatch: #000000;" title="Negro" aria-label="Negro"></button>
-            <button type="button" class="swatch-dot" style="--swatch: #650404;" title="Vinotinto" aria-label="Vinotinto"></button>
-            <button type="button" class="swatch-dot" style="--swatch: #B90F0F;" title="Rojo" aria-label="Rojo"></button>
-            <button type="button" class="swatch-dot swatch-dot--light" style="--swatch: #FFFFFF;" title="Blanco" aria-label="Blanco"></button>
-            <button type="button" class="swatch-dot" style="--swatch: #03341C;" title="Verde militar" aria-label="Verde militar"></button>
-            <button type="button" class="swatch-dot" style="--swatch: #1700AC;" title="Azul rey" aria-label="Azul rey"></button>
-            <button type="button" class="swatch-dot" style="--swatch: #371515;" title="Marrón" aria-label="Marrón"></button>
-            <button type="button" class="swatch-dot" style="--swatch: #B5826A;" title="Beige" aria-label="Beige"></button>
+       <div class="purchase-mode-row" aria-label="Modalidad de compra">
+          <span class="purchase-mode-label">Quiero comprar</span>
+          <div class="price-switch" role="group" aria-label="Tipo de precio">
+            <button type="button" class="price-pill price-pill--active" data-mode="retail" aria-pressed="true">Detal $15</button>
+            <button type="button" class="price-pill" data-mode="wholesale" aria-pressed="false">Mayor $11,5</button>
           </div>
         </div>
 
@@ -147,27 +93,9 @@
                 <h3 class="product-card__title">Vestido 001</h3>
                 <span class="product-card__cut">Maxi · Nudo frontal</span>
               </div>
-              <p class="product-card__desc">Corte ajustado sin mangas con detalle de nudo al frente.</p>
-
-              <div class="product-meta-row">
-                <span class="meta-tag">Tallas: S · M · L</span>
-                <span class="meta-tag">Bajo pedido</span>
-              </div>
-
-              <div class="color-list" aria-label="Colores disponibles">
-                <span class="color-pill"><i style="--c:#000000;"></i>Negro</span>
-                <span class="color-pill"><i style="--c:#650404;"></i>Vinotinto</span>
-                <span class="color-pill"><i style="--c:#B90F0F;"></i>Rojo</span>
-                <span class="color-pill"><i style="--c:#FFFFFF; border:1px solid #d4c4cc;"></i>Blanco</span>
-                <span class="color-pill"><i style="--c:#03341C;"></i>Verde militar</span>
-                <span class="color-pill"><i style="--c:#1700AC;"></i>Azul rey</span>
-                <span class="color-pill"><i style="--c:#371515;"></i>Marrón</span>
-                <span class="color-pill"><i style="--c:#B5826A;"></i>Beige</span>
-              </div>
-
               <div class="product-card__footer">
                 <div class="price-box">
-                  <span class="price-retail">$15 <small>al detal</small></span>
+                  <span class="price-retail price-value--active">$15 <small>al detal</small></span>
                   <span class="price-wholesale">$11,5 al mayor</span>
                 </div>
                 <button type="button" class="btn btn--card">Agregar</button>
@@ -186,27 +114,10 @@
                 <h3 class="product-card__title">Vestido 002</h3>
                 <span class="product-card__cut">Asimétrico · Un hombro</span>
               </div>
-              <p class="product-card__desc">Diseño asimétrico de un solo hombro con caída y lazo lateral.</p>
-
-              <div class="product-meta-row">
-                <span class="meta-tag">Tallas: S · M · L</span>
-                <span class="meta-tag">Bajo pedido</span>
-              </div>
-
-              <div class="color-list">
-                <span class="color-pill"><i style="--c:#000000;"></i>Negro</span>
-                <span class="color-pill"><i style="--c:#650404;"></i>Vinotinto</span>
-                <span class="color-pill"><i style="--c:#B90F0F;"></i>Rojo</span>
-                <span class="color-pill"><i style="--c:#FFFFFF; border:1px solid #d4c4cc;"></i>Blanco</span>
-                <span class="color-pill"><i style="--c:#03341C;"></i>Verde militar</span>
-                <span class="color-pill"><i style="--c:#1700AC;"></i>Azul rey</span>
-                <span class="color-pill"><i style="--c:#371515;"></i>Marrón</span>
-                <span class="color-pill"><i style="--c:#B5826A;"></i>Beige</span>
-              </div>
 
               <div class="product-card__footer">
                 <div class="price-box">
-                  <span class="price-retail">$15 <small>al detal</small></span>
+                  <span class="price-retail price-value--active">$15 <small>al detal</small></span>
                   <span class="price-wholesale">$11,5 al mayor</span>
                 </div>
                 <button type="button" class="btn btn--card">Agregar</button>
@@ -225,27 +136,10 @@
                 <h3 class="product-card__title">Vestido 003</h3>
                 <span class="product-card__cut">Maxi · Escote en V</span>
               </div>
-              <p class="product-card__desc">Silueta larga entallada con escote en V y abertura lateral.</p>
-
-              <div class="product-meta-row">
-                <span class="meta-tag">Tallas: S · M · L</span>
-                <span class="meta-tag">Bajo pedido</span>
-              </div>
-
-              <div class="color-list">
-                <span class="color-pill"><i style="--c:#000000;"></i>Negro</span>
-                <span class="color-pill"><i style="--c:#650404;"></i>Vinotinto</span>
-                <span class="color-pill"><i style="--c:#B90F0F;"></i>Rojo</span>
-                <span class="color-pill"><i style="--c:#FFFFFF; border:1px solid #d4c4cc;"></i>Blanco</span>
-                <span class="color-pill"><i style="--c:#03341C;"></i>Verde militar</span>
-                <span class="color-pill"><i style="--c:#1700AC;"></i>Azul rey</span>
-                <span class="color-pill"><i style="--c:#371515;"></i>Marrón</span>
-                <span class="color-pill"><i style="--c:#B5826A;"></i>Beige</span>
-              </div>
 
               <div class="product-card__footer">
                 <div class="price-box">
-                  <span class="price-retail">$15 <small>al detal</small></span>
+                  <span class="price-retail price-value--active">$15 <small>al detal</small></span>
                   <span class="price-wholesale">$11,5 al mayor</span>
                 </div>
                 <button type="button" class="btn btn--card">Agregar</button>
@@ -264,27 +158,10 @@
                 <h3 class="product-card__title">Vestido 004</h3>
                 <span class="product-card__cut">Midi · Manga larga</span>
               </div>
-              <p class="product-card__desc">Largo midi ajustado de manga larga con escote cuadrado.</p>
-
-              <div class="product-meta-row">
-                <span class="meta-tag">Tallas: S · M · L</span>
-                <span class="meta-tag">Bajo pedido</span>
-              </div>
-
-              <div class="color-list">
-                <span class="color-pill"><i style="--c:#000000;"></i>Negro</span>
-                <span class="color-pill"><i style="--c:#650404;"></i>Vinotinto</span>
-                <span class="color-pill"><i style="--c:#B90F0F;"></i>Rojo</span>
-                <span class="color-pill"><i style="--c:#FFFFFF; border:1px solid #d4c4cc;"></i>Blanco</span>
-                <span class="color-pill"><i style="--c:#03341C;"></i>Verde militar</span>
-                <span class="color-pill"><i style="--c:#1700AC;"></i>Azul rey</span>
-                <span class="color-pill"><i style="--c:#371515;"></i>Marrón</span>
-                <span class="color-pill"><i style="--c:#B5826A;"></i>Beige</span>
-              </div>
 
               <div class="product-card__footer">
                 <div class="price-box">
-                  <span class="price-retail">$15 <small>al detal</small></span>
+                  <span class="price-retail price-value--active">$15 <small>al detal</small></span>
                   <span class="price-wholesale">$11,5 al mayor</span>
                 </div>
                 <button type="button" class="btn btn--card">Agregar</button>
@@ -303,27 +180,10 @@
                 <h3 class="product-card__title">Vestido 005</h3>
                 <span class="product-card__cut">Sirena · Tirantes finos</span>
               </div>
-              <p class="product-card__desc">Vestido largo tipo sirena con tirantes finos y ajuste suave.</p>
-
-              <div class="product-meta-row">
-                <span class="meta-tag">Tallas: S · M · L</span>
-                <span class="meta-tag">Bajo pedido</span>
-              </div>
-
-              <div class="color-list">
-                <span class="color-pill"><i style="--c:#000000;"></i>Negro</span>
-                <span class="color-pill"><i style="--c:#650404;"></i>Vinotinto</span>
-                <span class="color-pill"><i style="--c:#B90F0F;"></i>Rojo</span>
-                <span class="color-pill"><i style="--c:#FFFFFF; border:1px solid #d4c4cc;"></i>Blanco</span>
-                <span class="color-pill"><i style="--c:#03341C;"></i>Verde militar</span>
-                <span class="color-pill"><i style="--c:#1700AC;"></i>Azul rey</span>
-                <span class="color-pill"><i style="--c:#371515;"></i>Marrón</span>
-                <span class="color-pill"><i style="--c:#B5826A;"></i>Beige</span>
-              </div>
 
               <div class="product-card__footer">
                 <div class="price-box">
-                  <span class="price-retail">$15 <small>al detal</small></span>
+                  <span class="price-retail price-value--active">$15 <small>al detal</small></span>
                   <span class="price-wholesale">$11,5 al mayor</span>
                 </div>
                 <button type="button" class="btn btn--card">Agregar</button>
@@ -342,27 +202,10 @@
                 <h3 class="product-card__title">Vestido 006</h3>
                 <span class="product-card__cut">Maxi · Cuello alto</span>
               </div>
-              <p class="product-card__desc">Vestido maxi entallado con cuello alto y detalle anudado.</p>
-
-              <div class="product-meta-row">
-                <span class="meta-tag">Tallas: S · M · L</span>
-                <span class="meta-tag">Bajo pedido</span>
-              </div>
-
-              <div class="color-list">
-                <span class="color-pill"><i style="--c:#000000;"></i>Negro</span>
-                <span class="color-pill"><i style="--c:#650404;"></i>Vinotinto</span>
-                <span class="color-pill"><i style="--c:#B90F0F;"></i>Rojo</span>
-                <span class="color-pill"><i style="--c:#FFFFFF; border:1px solid #d4c4cc;"></i>Blanco</span>
-                <span class="color-pill"><i style="--c:#03341C;"></i>Verde militar</span>
-                <span class="color-pill"><i style="--c:#1700AC;"></i>Azul rey</span>
-                <span class="color-pill"><i style="--c:#371515;"></i>Marrón</span>
-                <span class="color-pill"><i style="--c:#B5826A;"></i>Beige</span>
-              </div>
 
               <div class="product-card__footer">
                 <div class="price-box">
-                  <span class="price-retail">$15 <small>al detal</small></span>
+                  <span class="price-retail price-value--active">$15 <small>al detal</small></span>
                   <span class="price-wholesale">$11,5 al mayor</span>
                 </div>
                 <button type="button" class="btn btn--card">Agregar</button>
@@ -381,27 +224,10 @@
                 <h3 class="product-card__title">Vestido 007</h3>
                 <span class="product-card__cut">Sirena · Hombros libres</span>
               </div>
-              <p class="product-card__desc">Corte sirena con hombros descubiertos para realzar la silueta.</p>
-
-              <div class="product-meta-row">
-                <span class="meta-tag">Tallas: S · M · L</span>
-                <span class="meta-tag">Bajo pedido</span>
-              </div>
-
-              <div class="color-list">
-                <span class="color-pill"><i style="--c:#000000;"></i>Negro</span>
-                <span class="color-pill"><i style="--c:#650404;"></i>Vinotinto</span>
-                <span class="color-pill"><i style="--c:#B90F0F;"></i>Rojo</span>
-                <span class="color-pill"><i style="--c:#FFFFFF; border:1px solid #d4c4cc;"></i>Blanco</span>
-                <span class="color-pill"><i style="--c:#03341C;"></i>Verde militar</span>
-                <span class="color-pill"><i style="--c:#1700AC;"></i>Azul rey</span>
-                <span class="color-pill"><i style="--c:#371515;"></i>Marrón</span>
-                <span class="color-pill"><i style="--c:#B5826A;"></i>Beige</span>
-              </div>
 
               <div class="product-card__footer">
                 <div class="price-box">
-                  <span class="price-retail">$15 <small>al detal</small></span>
+                  <span class="price-retail price-value--active">$15 <small>al detal</small></span>
                   <span class="price-wholesale">$11,5 al mayor</span>
                 </div>
                 <button type="button" class="btn btn--card">Agregar</button>
@@ -420,27 +246,10 @@
                 <h3 class="product-card__title">Vestido 008</h3>
                 <span class="product-card__cut">Midi · Cuello redondo</span>
               </div>
-              <p class="product-card__desc">Vestido midi sin mangas de cuello redondo, versátil y cómodo.</p>
-
-              <div class="product-meta-row">
-                <span class="meta-tag">Tallas: S · M · L</span>
-                <span class="meta-tag">Bajo pedido</span>
-              </div>
-
-              <div class="color-list">
-                <span class="color-pill"><i style="--c:#000000;"></i>Negro</span>
-                <span class="color-pill"><i style="--c:#650404;"></i>Vinotinto</span>
-                <span class="color-pill"><i style="--c:#B90F0F;"></i>Rojo</span>
-                <span class="color-pill"><i style="--c:#FFFFFF; border:1px solid #d4c4cc;"></i>Blanco</span>
-                <span class="color-pill"><i style="--c:#03341C;"></i>Verde militar</span>
-                <span class="color-pill"><i style="--c:#1700AC;"></i>Azul rey</span>
-                <span class="color-pill"><i style="--c:#371515;"></i>Marrón</span>
-                <span class="color-pill"><i style="--c:#B5826A;"></i>Beige</span>
-              </div>
 
               <div class="product-card__footer">
                 <div class="price-box">
-                  <span class="price-retail">$15 <small>al detal</small></span>
+                  <span class="price-retail price-value--active">$15 <small>al detal</small></span>
                   <span class="price-wholesale">$11,5 al mayor</span>
                 </div>
                 <button type="button" class="btn btn--card">Agregar</button>
@@ -455,7 +264,7 @@
   <footer class="site-footer">
     <div class="container footer__inner">
       <div>
-        <strong>bodyloveu</strong> · Fábrica de vestidos en Barquisimeto, Venezuela.
+        <strong>bodyloveu</strong> · Tienda de Ropa en Barquisimeto, Venezuela.
       </div>
       <div class="footer__social">@bodyloveu_ · Ventas online</div>
     </div>
@@ -468,8 +277,17 @@
     id="floatingCartBtn"
     aria-label="Abrir carrito de compras"
   >
-    <span class="floating-cart__icon" aria-hidden="true">🛍️</span>
+    <span class="floating-cart__icon" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+    </span>
     <span class="floating-cart__badge">0</span>
   </button>
+
+  <script src="dashboard.js"></script>
+
 </body>
 </html>
