@@ -19,13 +19,10 @@
   <!-- HEADER + LOGO BODYLOVEU -->
   <header class="site-header" id="siteHeader">
     <div class="container header__inner">
-      <div class="header__brand-group">
-        <a href="dashboard.html" class="brand-logo" aria-label="bodyloveu inicio">
-          <span class="brand-logo__word">bodylove<span class="brand-logo__u">u</span><span class="brand-logo__heart" aria-hidden="true">&#9829;</span></span>
-          <span class="brand-logo__tag">FÁBRICA DE VESTIDOS</span>
-        </a>
-        <a href="dashboard.html#catalogo" class="nav-link nav-link--catalog">Catálogo</a>
-      </div>
+    <a href="dashboard.html" class="brand-logo" aria-label="bodyloveu inicio">
+      <span class="brand-logo__word">bodylove<span class="brand-logo__u">u</span><span class="brand-logo__heart" aria-hidden="true">&#9829;</span></span>
+      <span class="brand-logo__tag">FÁBRICA DE VESTIDOS</span>
+  </a>
 
       <form class="header__search" role="search" aria-label="Buscar vestidos">
         <input
@@ -42,39 +39,16 @@
         </button>
       </form>
 
-      <div class="header__actions" aria-label="Acciones de usuario y tienda">
-        <a href="login.html" class="icon-btn" aria-label="Iniciar sesión" title="Iniciar sesión">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 21a8 8 0 0 0-16 0"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-        </a>
-
-        <button type="button" class="icon-btn" aria-label="Favoritos" title="Favoritos">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-        </button>
-
-        <button type="button" class="icon-btn" aria-label="Carrito de compras" title="Carrito">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-            <path d="M3 6h18"></path>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-        </button>
-      </div>
+     <a href="dashboard.html#catalogo" class="back-link">
+     <span class="back-arrow" aria-hidden="true">&#8592;</span>
+       <span>Volver al catálogo</span>
+     </a>
     </div>
   </header>
 
   <!-- CONTENIDO PRINCIPAL: CREAR USUARIO -->
   <main class="auth-wrapper">
-    <div class="auth-top-nav">
-      <a href="dashboard.html#catalogo" class="back-link">
-        <span class="back-arrow" aria-hidden="true">&#8592;</span>
-        <span>Volver al catálogo</span>
-      </a>
-    </div>
+   
 
     <section class="auth-card" aria-labelledby="register-title">
       <span class="auth-badge">Nueva compradora</span>
@@ -86,7 +60,7 @@
       <form id="register-form" class="auth-form" action="#" method="post">
         <div class="form-row">
           <div class="form-group">
-            <label for="reg-name" class="form-label">Nombre</label>
+            <label for="reg-name" class="form-label">Nombres</label>
             <input
               type="text"
               id="reg-name"
@@ -105,7 +79,7 @@
               id="reg-lastname"
               name="lastname"
               class="form-input"
-              placeholder="Ej. Hernández"
+              placeholder="Ej. Hernández Arangu"
               autocomplete="family-name"
               required
             />
@@ -113,7 +87,7 @@
         </div>
 
         <div class="form-group">
-          <label for="reg-phone" class="form-label">Teléfono WhatsApp</label>
+          <label for="reg-phone" class="form-label">Teléfono</label>
           <input
             type="tel"
             id="reg-phone"
@@ -167,14 +141,6 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer__inner">
-      <div>
-        <strong>bodyloveu</strong> · Fábrica de vestidos en Barquisimeto, Venezuela.
-      </div>
-      <div class="footer__social">@bodyloveu_ · Ventas online</div>
-    </div>
-  </footer>
+ 
 </body>
 </html>
