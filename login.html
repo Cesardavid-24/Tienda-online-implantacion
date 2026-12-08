@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,22 +10,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <!-- Estilos globales de marca + estilos de autenticación -->
   <link rel="stylesheet" href="base.css" />
   <link rel="stylesheet" href="loginestilo.css" />
 </head>
+
 <body>
   <!-- HEADER + LOGO BODYLOVEU -->
   <header class="site-header" id="siteHeader">
     <div class="container header__inner">
-     <a href="dashboard.html" class="brand-logo" aria-label="bodyloveu inicio">
-        <span class="brand-logo__word">bodylove<span class="brand-logo__u">u</span><span class="brand-logo__heart" aria-hidden="true">&#9829;</span></span>
+      <a href="dashboard.html" class="brand-logo" aria-label="bodyloveu inicio">
+        <span class="brand-logo__word">bodylove<span class="brand-logo__u">u</span><span class="brand-logo__heart"
+            aria-hidden="true">&#9829;</span></span>
         <span class="brand-logo__tag">FÁBRICA DE VESTIDOS</span>
       </a>
 
-      <form class="header__search" role="search" aria-label="Buscar vestidos">
+      <!--  <form class="header__search" role="search" aria-label="Buscar vestidos">
         <input
           type="search"
           class="search-input"
@@ -37,64 +39,50 @@
             <path d="m21 21-4.35-4.35"></path>
           </svg>
         </button>
-      </form>
+      </form> -->
 
-     <a href="dashboard.html#catalogo" class="back-link">
-      <span class="back-arrow" aria-hidden="true">&#8592;</span>
-      <span>Volver al catálogo</span>
-     </a>
+      <a href="dashboard.html#catalogo" class="back-link">
+        <span class="back-arrow" aria-hidden="true">&#8592;</span>
+        <span>Volver al catálogo</span>
+      </a>
 
     </div>
   </header>
 
-    <section class="auth-card" aria-labelledby="login-title">
-      <h1 id="login-title" class="auth-title">Iniciar Sesión</h1>
-      <p class="auth-subtitle">Consulta tus pedidos y favoritos</p>
+  <section class="auth-card" aria-labelledby="login-title">
+    <h1 id="login-title" class="auth-title">Iniciar Sesión</h1>
+    <p class="auth-subtitle">Consulta tus pedidos y favoritos</p>
 
-      <form id="login-form" class="auth-form" action="#" method="post">
-        <div class="form-group">
-          <label for="login-email" class="form-label">Correo electrónico</label>
-          <input
-            type="email"
-            id="login-email"
-            name="email"
-            class="form-input"
-            placeholder="ejemplo@correo.com"
-            autocomplete="email"
-            required
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="login-password" class="form-label">Contraseña</label>
-          <input
-            type="password"
-            id="login-password"
-            name="password"
-            class="form-input"
-            placeholder="••••••••"
-            minlength="8"
-            autocomplete="current-password"
-            required
-          />
-        </div>
-
-        <!-- Contenedor listo para mensajes de error/validación con JavaScript -->
-        <p id="login-feedback" class="form-feedback" role="alert"></p>
-
-        <button type="submit" id="login-submit" class="btn-primary">
-          Iniciar sesión
-        </button>
-      </form>
-
-      <button type="button" id="google-login-btn" class="btn-google">
-        Continuar con Google
-      </button>
-
-      <div class="auth-switch">
-        ¿Primera vez aquí? <a href="crearusuario.html">Crear cuenta</a>
+    <form id="login-form" class="auth-form" action="#" method="post">
+      <div class="form-group">
+        <label for="login-email" class="form-label">Correo electrónico</label>
+        <input type="email" id="login-email" name="email" class="form-input" placeholder="ejemplo@correo.com"
+          autocomplete="email" required />
       </div>
-    </section>
+
+      <div class="form-group">
+        <label for="login-password" class="form-label">Contraseña</label>
+        <input type="password" id="login-password" name="password" class="form-input" placeholder="••••••••"
+          minlength="8" autocomplete="current-password" required />
+      </div>
+
+      <!-- Contenedor listo para mensajes de error/validación con JavaScript -->
+      <p id="login-feedback" class="form-feedback" role="alert"></p>
+
+      <button type="submit" id="login-submit" class="btn-primary">
+        Iniciar sesión
+      </button>
+    </form>
+
+    <button type="button" id="google-login-btn" class="btn-google">
+      Continuar con Google
+    </button>
+
+    <div class="auth-switch">
+      ¿Primera vez aquí? <a href="crearusuario.html">Crear cuenta</a>
+    </div>
+  </section>
   </main>
 </body>
+
 </html>

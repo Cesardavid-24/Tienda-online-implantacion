@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,22 +10,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <!-- Estilos globales de marca + estilos de autenticación -->
   <link rel="stylesheet" href="base.css" />
   <link rel="stylesheet" href="loginestilo.css" />
 </head>
+
 <body>
   <!-- HEADER + LOGO BODYLOVEU -->
   <header class="site-header" id="siteHeader">
     <div class="container header__inner">
-    <a href="dashboard.html" class="brand-logo" aria-label="bodyloveu inicio">
-      <span class="brand-logo__word">bodylove<span class="brand-logo__u">u</span><span class="brand-logo__heart" aria-hidden="true">&#9829;</span></span>
-      <span class="brand-logo__tag">FÁBRICA DE VESTIDOS</span>
-  </a>
+      <a href="dashboard.html" class="brand-logo" aria-label="bodyloveu inicio">
+        <span class="brand-logo__word">bodylove<span class="brand-logo__u">u</span><span class="brand-logo__heart"
+            aria-hidden="true">&#9829;</span></span>
+        <span class="brand-logo__tag">FÁBRICA DE VESTIDOS</span>
+      </a>
 
-      <form class="header__search" role="search" aria-label="Buscar vestidos">
+      <!--  <form class="header__search" role="search" aria-label="Buscar vestidos">
         <input
           type="search"
           class="search-input"
@@ -37,18 +39,18 @@
             <path d="m21 21-4.35-4.35"></path>
           </svg>
         </button>
-      </form>
+      </form> -->
 
-     <a href="dashboard.html#catalogo" class="back-link">
-     <span class="back-arrow" aria-hidden="true">&#8592;</span>
-       <span>Volver al catálogo</span>
-     </a>
+      <a href="dashboard.html#catalogo" class="back-link">
+        <span class="back-arrow" aria-hidden="true">&#8592;</span>
+        <span>Volver al catálogo</span>
+      </a>
     </div>
   </header>
 
   <!-- CONTENIDO PRINCIPAL: CREAR USUARIO -->
   <main class="auth-wrapper">
-   
+
 
     <section class="auth-card" aria-labelledby="register-title">
       <span class="auth-badge">Nueva compradora</span>
@@ -61,70 +63,34 @@
         <div class="form-row">
           <div class="form-group">
             <label for="reg-name" class="form-label">Nombres</label>
-            <input
-              type="text"
-              id="reg-name"
-              name="name"
-              class="form-input"
-              placeholder="Ej. Albany Carolina"
-              autocomplete="given-name"
-              required
-            />
+            <input type="text" id="reg-name" name="name" class="form-input" placeholder="Ej. Albany Carolina"
+              autocomplete="given-name" required />
           </div>
 
           <div class="form-group">
             <label for="reg-lastname" class="form-label">Apellidos</label>
-            <input
-              type="text"
-              id="reg-lastname"
-              name="lastname"
-              class="form-input"
-              placeholder="Ej. Hernández Arangu"
-              autocomplete="family-name"
-              required
-            />
+            <input type="text" id="reg-lastname" name="lastname" class="form-input" placeholder="Ej. Hernández Arangu"
+              autocomplete="family-name" required />
           </div>
         </div>
 
         <div class="form-group">
           <label for="reg-phone" class="form-label">Teléfono</label>
-          <input
-            type="tel"
-            id="reg-phone"
-            name="phone"
-            class="form-input"
-            placeholder="Ej. 0412-1234567"
-            autocomplete="tel"
-            required
-          />
+          <input type="tel" id="reg-phone" name="phone" class="form-input" placeholder="Ej. 0412-1234567"
+            autocomplete="tel" required />
           <span class="form-hint">Lo usaremos para enviarte tu comprobante de compra.</span>
         </div>
 
         <div class="form-group">
           <label for="reg-email" class="form-label">Correo electrónico</label>
-          <input
-            type="email"
-            id="reg-email"
-            name="email"
-            class="form-input"
-            placeholder="ejemplo@correo.com"
-            autocomplete="email"
-            required
-          />
+          <input type="email" id="reg-email" name="email" class="form-input" placeholder="ejemplo@correo.com"
+            autocomplete="email" required />
         </div>
 
         <div class="form-group">
           <label for="reg-password" class="form-label">Contraseña</label>
-          <input
-            type="password"
-            id="reg-password"
-            name="password"
-            class="form-input"
-            placeholder="Mínimo 8 caracteres"
-            minlength="8"
-            autocomplete="new-password"
-            required
-          />
+          <input type="password" id="reg-password" name="password" class="form-input" placeholder="Mínimo 8 caracteres"
+            minlength="8" autocomplete="new-password" required />
         </div>
 
         <!-- Contenedor listo para mensajes de error/validación con JavaScript -->
@@ -141,6 +107,7 @@
     </section>
   </main>
 
- 
+
 </body>
+
 </html>
