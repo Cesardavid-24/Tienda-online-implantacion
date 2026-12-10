@@ -41,7 +41,7 @@
         </button>
       </form> -->
 
-      <a href="dashboard.html#catalogo" class="back-link">
+      <a href="index.html" class="back-link">
         <span class="back-arrow" aria-hidden="true">&#8592;</span>
         <span>Volver al catálogo</span>
       </a>
@@ -69,9 +69,9 @@
       <!-- Contenedor listo para mensajes de error/validación con JavaScript -->
       <p id="login-feedback" class="form-feedback" role="alert"></p>
 
-      <button type="submit" id="login-submit" class="btn-primary">
+      <a href="administrador.html" id="login-submit" class="btn-primary">
         Iniciar sesión
-      </button>
+      </a>
     </form>
 
     <button type="button" id="google-login-btn" class="btn-google">
@@ -126,7 +126,7 @@
         showFeedback(`¡Bienvenido, ${data.user.nombre_completo}! Redirigiendo...`, true);
 
         setTimeout(() => {
-          window.location.href = 'index.html';
+          window.location.href = 'administrador.html';
         }, 800);
       } catch (error) {
         showFeedback('No se pudo conectar con el servidor. Verifica que esté encendido.');
