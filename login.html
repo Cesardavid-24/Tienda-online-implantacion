@@ -20,7 +20,7 @@
   <!-- HEADER + LOGO BODYLOVEU -->
   <header class="site-header" id="siteHeader">
     <div class="container header__inner">
-      <a href="dashboard.html" class="brand-logo" aria-label="bodyloveu inicio">
+      <a href="index.html" class="brand-logo" aria-label="bodyloveu inicio">
         <span class="brand-logo__word">bodylove<span class="brand-logo__u">u</span><span class="brand-logo__heart"
             aria-hidden="true">&#9829;</span></span>
         <span class="brand-logo__tag">FÁBRICA DE VESTIDOS</span>
@@ -53,7 +53,7 @@
     <h1 id="login-title" class="auth-title">Iniciar Sesión</h1>
     <p class="auth-subtitle">Consulta tus pedidos y favoritos</p>
 
-    <form id="login-form" class="auth-form" action="#" method="post">
+    <form id="login-form" class="auth-form" action="/api/login" method="post">
       <div class="form-group">
         <label for="login-email" class="form-label">Correo electrónico</label>
         <input type="email" id="login-email" name="email" class="form-input" placeholder="ejemplo@correo.com"
@@ -83,6 +83,59 @@
     </div>
   </section>
   </main>
+
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const feedback = document.getElementById('login-feedback');
+    const submitBtn = document.getElementById('login-submit');
+
+    function showFeedback(message, isSuccess = false) {
+      feedback.textContent = message;
+      feedback.style.display = 'block';
+      feedback.style.color = isSuccess ? '#1b5e20' : '';
+      feedback.style.backgroundColor = isSuccess ? '#e8f5e9' : '';
+      feedback.style.borderColor = isSuccess ? '#a5d6a7' : '';
+    }
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      feedback.style.display = 'none';
+
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Verificando...';
+
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+          showFeedback(data.message || 'No se pudo iniciar sesión.');
+          return;
+        }
+
+        localStorage.setItem('bodyloveu_user', JSON.stringify(data.user));
+        showFeedback(`¡Bienvenido, ${data.user.nombre_completo}! Redirigiendo...`, true);
+
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 800);
+      } catch (error) {
+        showFeedback('No se pudo conectar con el servidor. Verifica que esté encendido.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Iniciar sesión';
+      }
+    });
+  </script>
 </body>
 
 </html>
