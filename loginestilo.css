@@ -164,6 +164,10 @@
   margin-top: 0.4rem;
   width: 100%;
   min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   background-color: var(--rosa-bodyloveu);
   color: var(--blanco);
   font-family: var(--font-body);
