@@ -1,0 +1,248 @@
+/* =========================================================
+   BODYLOVEU — ESTILOS DE INICIO DE SESIÓN Y REGISTRO
+   (Se complementa con base.css)
+   ========================================================= */
+
+/* Contenedor principal centrado */
+.auth-wrapper {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.25rem;
+  background: radial-gradient(circle at top right, var(--superficie-media), var(--blanco) 55%);
+}
+
+/* Enlace de retroceso en esquina superior derecha del header */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--rosa-petalo);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 223, 236, 0.24);
+  background-color: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.back-link:hover {
+  background-color: var(--rosa-bodyloveu);
+  border-color: var(--rosa-bodyloveu);
+  color: var(--blanco);
+}
+
+.back-arrow {
+  font-size: 1.05rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.back-link:hover .back-arrow {
+  transform: translateX(-3px);
+}
+
+/* Tarjeta del formulario */
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  margin-inline: auto;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radius-lg);
+  padding: 2.35rem 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.auth-badge {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 0.9rem;
+  background-color: var(--superficie-media);
+  color: var(--fucsia-profundo);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--borde-suave);
+}
+
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ciruela);
+  margin-bottom: 0.35rem;
+  text-align: center;
+}
+
+.auth-subtitle {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: rgba(59, 26, 42, 0.75);
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+/* Formulario y campos */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ciruela);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.95rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ciruela);
+  background-color: var(--superficie-tarjeta);
+  border: 1.5px solid var(--borde-suave);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: rgba(59, 26, 42, 0.45);
+  font-weight: 500;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--rosa-bodyloveu);
+  background-color: var(--blanco);
+  box-shadow: 0 0 0 3.5px rgba(252, 76, 148, 0.16);
+}
+
+.form-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(59, 26, 42, 0.65);
+}
+
+/* Espacio reservado para mensajes futuros con JS */
+.form-feedback {
+  display: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--vino-bodyloveu);
+  background-color: var(--superficie-media);
+  border: 1px solid var(--borde-suave);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Botones */
+.btn-primary {
+  margin-top: 0.4rem;
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-color: var(--rosa-bodyloveu);
+  color: var(--blanco);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(252, 76, 148, 0.28);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--fucsia-profundo);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: scale(0.99);
+}
+
+.btn-google {
+  margin-top: 0.85rem;
+  width: 100%;
+  min-height: 46px;
+  background-color: var(--blanco);
+  color: var(--ciruela);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  border: 1.5px solid var(--borde-suave);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-google:hover {
+  background-color: var(--superficie-tarjeta);
+  border-color: var(--rosa-bodyloveu);
+}
+
+/* Enlace de cambio entre Login y Registro */
+.auth-switch {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borde-suave);
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(59, 26, 42, 0.78);
+}
+
+.auth-switch a {
+  color: var(--fucsia-profundo);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  color: var(--rosa-bodyloveu);
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 1.85rem 1.35rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
