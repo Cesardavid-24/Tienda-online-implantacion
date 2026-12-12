@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Administrador · bodyloveu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="administrador.css" />
+</head>
+
+<body>
+    <!-- Barra superior tomada como referencia de index.html -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header__inner">
+            <div class="header__brand-group">
+                <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" aria-label="Abrir menú lateral"
+                    aria-expanded="false" aria-controls="adminSidebar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+
+                <a href="index.html" class="brand-logo" aria-label="bodyloveu inicio">
+                    <span class="brand-logo__word">bodylove<span class="brand-logo__u">u</span><span
+                            class="brand-logo__heart" aria-hidden="true">♥</span></span>
+                    <span class="brand-logo__tag">TIENDA DE ROPA</span>
+                </a>
+                <a href="index.html#catalogo" class="nav-link nav-link--catalog">Catálogo</a>
+            </div>
+
+            <form class="header__search" role="search" aria-label="Buscar en panel">
+                <input type="search" id="adminSearchInput" class="search-input"
+                    placeholder="Buscar vestido, venta o nota de entrega..."
+                    aria-label="Buscar vestido, venta o nota de entrega" />
+                <button type="submit" class="search-btn" aria-label="Buscar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="header__actions" aria-label="Acciones de administrador">
+                <a href="index.html" class="icon-btn" aria-label="Ver tienda" title="Ver tienda">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </a>
+
+                <button type="button" id="adminProfileBtn" class="icon-btn" aria-label="Administrador activo"
+                    title="Administrador activo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 21a8 8 0 0 0-16 0"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+
+                <button type="button" id="logoutBtn" class="icon-btn" aria-label="Cerrar sesión" title="Cerrar sesión">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- Contenedor principal: Left bar + Área de gestión -->
+    <div class="admin-layout">
+        <aside class="admin-sidebar" id="adminSidebar" aria-label="Menú de administración">
+            <div>
+                <span class="sidebar-section-label">Administración</span>
+                <nav class="sidebar-nav">
+                    <button type="button" class="sidebar-link sidebar-link--active" data-section="ventas">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                        <span>Ventas</span>
+                    </button>
+
+                    <button type="button" class="sidebar-link" data-section="inventario">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                            </path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                        <span>Inventario</span>
+                    </button>
+
+                    <button type="button" class="sidebar-link" data-section="notas-entrega">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <span>Notas de entrega</span>
+                    </button>
+
+                    <button type="button" class="sidebar-link" data-section="crear-usuario">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                        </svg>
+                        <span>Crear usuario</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-link sidebar-link--subtle">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span>Ir al catálogo</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <!-- Sección: Ventas -->
+            <section id="panel-ventas" class="admin-panel admin-panel--active" aria-labelledby="title-ventas">
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-kicker">Resumen comercial</span>
+                        <h1 id="title-ventas" class="panel-title">Ventas</h1>
+                        <p class="panel-subtitle">Control de pedidos al detal y al mayor.</p>
+                    </div>
+                    <button type="button" class="btn-admin">+ Registrar venta</button>
+                </div>
+
+                <div class="kpi-grid">
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Ventas del día</span>
+                        <strong class="kpi-card__value">$245,50</strong>
+                        <span class="kpi-card__meta">14 prendas vendidas</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Al detal ($15)</span>
+                        <strong class="kpi-card__value">8</strong>
+                        <span class="kpi-card__meta">$120,00 en pedidos</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Al mayor ($11,5)</span>
+                        <strong class="kpi-card__value">10</strong>
+                        <span class="kpi-card__meta">$115,00 en pedidos</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Pendientes</span>
+                        <strong class="kpi-card__value">3</strong>
+                        <span class="kpi-card__meta">Por confirmar despacho</span>
+                    </article>
+                </div>
+
+                <div class="admin-card">
+                    <h2 class="admin-card__title">Últimas ventas</h2>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Modalidad</th>
+                                    <th>Cantidad</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#V-1024</td>
+                                    <td>María Pérez</td>
+                                    <td>Al mayor ($11,5)</td>
+                                    <td>6 vestidos</td>
+                                    <td>$69,00</td>
+                                    <td><span class="status-pill status-pill--ok">Pagado</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#V-1023</td>
+                                    <td>Camila Rojas</td>
+                                    <td>Al detal ($15)</td>
+                                    <td>2 vestidos</td>
+                                    <td>$30,00</td>
+                                    <td><span class="status-pill status-pill--ok">Pagado</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#V-1022</td>
+                                    <td>Valeria Mendoza</td>
+                                    <td>Al mayor ($11,5)</td>
+                                    <td>4 vestidos</td>
+                                    <td>$46,00</td>
+                                    <td><span class="status-pill status-pill--warn">Por entregar</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección: Inventario -->
+            <section id="panel-inventario" class="admin-panel" aria-labelledby="title-inventario">
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-kicker">Stock de fábrica</span>
+                        <h1 id="title-inventario" class="panel-title">Inventario</h1>
+                        <p class="panel-subtitle">Disponibilidad actual de referencias del catálogo.</p>
+                    </div>
+                    <button type="button" class="btn-admin">+ Nuevo modelo</button>
+                </div>
+
+                <div class="admin-card">
+                    <h2 class="admin-card__title">Existencias por referencia</h2>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Ref.</th>
+                                    <th>Modelo</th>
+                                    <th>Corte</th>
+                                    <th>Detal / Mayor</th>
+                                    <th>Stock</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ref. 001</td>
+                                    <td>Vestido 001</td>
+                                    <td>Maxi · Nudo frontal</td>
+                                    <td>$15 / $11,5</td>
+                                    <td>24 uds</td>
+                                    <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Ref. 002</td>
+                                    <td>Vestido 002</td>
+                                    <td>Asimétrico · Un hombro</td>
+                                    <td>$15 / $11,5</td>
+                                    <td>18 uds</td>
+                                    <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Ref. 003</td>
+                                    <td>Vestido 003</td>
+                                    <td>Maxi · Escote en V</td>
+                                    <td>$15 / $11,5</td>
+                                    <td>6 uds</td>
+                                    <td><span class="status-pill status-pill--warn">Stock bajo</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Ref. 004</td>
+                                    <td>Vestido 004</td>
+                                    <td>Midi · Manga larga</td>
+                                    <td>$15 / $11,5</td>
+                                    <td>15 uds</td>
+                                    <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección: Notas de entrega -->
+            <section id="panel-notas-entrega" class="admin-panel" aria-labelledby="title-notas">
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-kicker">Despachos y envíos</span>
+                        <h1 id="title-notas" class="panel-title">Notas de entrega</h1>
+                        <p class="panel-subtitle">Seguimiento de comprobantes y despachos emitidos.</p>
+                    </div>
+                    <button type="button" class="btn-admin">+ Nueva nota de entrega</button>
+                </div>
+
+                <div class="admin-card">
+                    <h2 class="admin-card__title">Notas recientes</h2>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>N° Nota</th>
+                                    <th>Cliente</th>
+                                    <th>Fecha</th>
+                                    <th>Destino</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>NE-0089</td>
+                                    <td>María Pérez</td>
+                                    <td>10/12/2026</td>
+                                    <td>Barquisimeto · Centro</td>
+                                    <td><span class="status-pill status-pill--ok">Entregada</span></td>
+                                </tr>
+                                <tr>
+                                    <td>NE-0088</td>
+                                    <td>Valeria Mendoza</td>
+                                    <td>10/12/2026</td>
+                                    <td>Cabudare</td>
+                                    <td><span class="status-pill status-pill--warn">En ruta</span></td>
+                                </tr>
+                                <tr>
+                                    <td>NE-0087</td>
+                                    <td>Camila Rojas</td>
+                                    <td>09/12/2026</td>
+                                    <td>Valencia · Envío Zoom</td>
+                                    <td><span class="status-pill status-pill--ok">Entregada</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección: Crear usuario -->
+            <section id="panel-crear-usuario" class="admin-panel" aria-labelledby="title-crear-usuario">
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-kicker">Gestión de cuentas</span>
+                        <h1 id="title-crear-usuario" class="panel-title">Crear usuario</h1>
+                        <p class="panel-subtitle">Registra un nuevo administrador o cliente en el sistema.</p>
+                    </div>
+                </div>
+
+                <div class="admin-card admin-form-card">
+                    <form id="adminCreateUserForm" class="admin-form" action="#" method="post">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="admin-reg-name" class="form-label">Nombres</label>
+                                <input type="text" id="admin-reg-name" name="name" class="form-input"
+                                    placeholder="Ej. Albany Carolina" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-reg-lastname" class="form-label">Apellidos</label>
+                                <input type="text" id="admin-reg-lastname" name="lastname" class="form-input"
+                                    placeholder="Ej. Hernández Arangu" required />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="admin-reg-phone" class="form-label">Teléfono</label>
+                                <input type="tel" id="admin-reg-phone" name="phone" class="form-input"
+                                    placeholder="Ej. 0412-1234567" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="admin-reg-role" class="form-label">Rol</label>
+                                <select id="admin-reg-role" name="role" class="form-input">
+                                    <option value="2">Cliente</option>
+                                    <option value="1">Administrador</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admin-reg-email" class="form-label">Correo electrónico</label>
+                            <input type="email" id="admin-reg-email" name="email" class="form-input"
+                                placeholder="ejemplo@correo.com" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admin-reg-password" class="form-label">Contraseña</label>
+                            <input type="password" id="admin-reg-password" name="password" class="form-input"
+                                placeholder="Mínimo 8 caracteres" minlength="8" required />
+                        </div>
+
+                        <p id="adminCreateUserFeedback" class="form-feedback" role="alert"></p>
+
+                        <div>
+                            <button type="submit" class="btn-admin">Crear usuario</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const sidebarLinks = document.querySelectorAll('.sidebar-link[data-section]');
+            const panels = document.querySelectorAll('.admin-panel');
+            const sidebar = document.getElementById('adminSidebar');
+            const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const adminProfileBtn = document.getElementById('adminProfileBtn');
+            const createUserForm = document.getElementById('adminCreateUserForm');
+            const createUserFeedback = document.getElementById('adminCreateUserFeedback');
+
+            function closeMobileSidebar() {
+                if (!sidebar || !sidebarOverlay || !sidebarToggleBtn) return;
+                sidebar.classList.remove('admin-sidebar--open');
+                sidebarOverlay.classList.remove('sidebar-overlay--visible');
+                sidebarToggleBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            function activateSection(sectionId) {
+                sidebarLinks.forEach((btn) => {
+                    btn.classList.toggle('sidebar-link--active', btn.dataset.section === sectionId);
+                });
+
+                panels.forEach((panel) => {
+                    panel.classList.toggle('admin-panel--active', panel.id === `panel-${sectionId}`);
+                });
+
+                closeMobileSidebar();
+            }
+
+            sidebarLinks.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activateSection(btn.dataset.section);
+                });
+            });
+
+            if (sidebarToggleBtn && sidebar && sidebarOverlay) {
+                sidebarToggleBtn.addEventListener('click', () => {
+                    const isOpen = sidebar.classList.toggle('admin-sidebar--open');
+                    sidebarOverlay.classList.toggle('sidebar-overlay--visible', isOpen);
+                    sidebarToggleBtn.setAttribute('aria-expanded', String(isOpen));
+                });
+
+                sidebarOverlay.addEventListener('click', closeMobileSidebar);
+            }
+
+            if (createUserForm && createUserFeedback) {
+                createUserForm.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    const name = document.getElementById('admin-reg-name').value.trim();
+                    const lastname = document.getElementById('admin-reg-lastname').value.trim();
+                    createUserFeedback.textContent = `Formulario listo para registrar a ${name} ${lastname}.`;
+                    createUserFeedback.style.display = 'block';
+                });
+            }
+
+            async function checkSession() {
+                try {
+                    const response = await fetch('/api/session', {
+                        method: 'GET',
+                        credentials: 'include',
+                    });
+                    if (!response.ok) return;
+                    const data = await response.json();
+                    if (data.ok && data.user && adminProfileBtn) {
+                        const label = `Sesión activa: ${data.user.nombre_completo || data.user.correo}`;
+                        adminProfileBtn.title = label;
+                        adminProfileBtn.setAttribute('aria-label', label);
+                    }
+                } catch {
+                    // Modo estático sin servidor activo
+                }
+            }
+
+            checkSession();
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', async () => {
+                    try {
+                        await fetch('/api/logout', {
+                            method: 'POST',
+                            credentials: 'include',
+                        });
+                    } catch {
+                        // Ignorar si no hay servidor activo
+                    } finally {
+                        localStorage.removeItem('bodyloveu_user');
+                        window.location.href = 'login.html';
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
