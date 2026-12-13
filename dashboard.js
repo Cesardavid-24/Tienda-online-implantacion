@@ -1,40 +1,105 @@
 (function () {
   const priceSwitch = document.querySelector('.price-switch');
-  if (!priceSwitch) return;
+  const modeSwitch = document.getElementById('purchaseModeSwitch');
+  const retailBtn = document.querySelector('.price-pill[data-mode="retail"]');
+  const wholesaleBtn = document.querySelector('.price-pill[data-mode="wholesale"]');
+  const productCards = document.querySelectorAll('.product-card');
 
-  const pills = priceSwitch.querySelectorAll('.price-pill');
-  const retailPrices = document.querySelectorAll('.price-retail');
-  const wholesalePrices = document.querySelectorAll('.price-wholesale');
+  let currentGlobalMode = 'retail';
 
-  function setPriceMode(mode) {
-    const isWholesale = mode === 'wholesale';
+  /**
+   * Resalta el precio al mayor o al detal dentro de una tarjeta según su cantidad y el switch global.
+   * Si la tarjeta tiene 3 o más prendas, selecciona automáticamente precio al mayor.
+   * @param {Element} card
+   */
+  function updateCardPrice(card) {
+    const qtyEl = card.querySelector('.qty-counter__value');
+    const retailEl = card.querySelector('.price-retail');
+    const wholesaleEl = card.querySelector('.price-wholesale');
+    const qty = qtyEl ? Number(qtyEl.textContent) || 0 : 0;
 
-    // Mueve el indicador deslizante del switch
-    priceSwitch.dataset.active = isWholesale ? 'wholesale' : 'retail';
+    const useWholesale = qty >= 3 || currentGlobalMode === 'wholesale';
 
-    // Actualiza el estado visual y accesible de los botones del switch
-    pills.forEach((pill) => {
-      const active = pill.dataset.mode === (isWholesale ? 'wholesale' : 'retail');
-      pill.classList.toggle('price-pill--active', active);
-      pill.setAttribute('aria-pressed', String(active));
+    if (retailEl) {
+      retailEl.classList.toggle('price-value--active', !useWholesale);
+    }
+    if (wholesaleEl) {
+      wholesaleEl.classList.toggle('price-value--active', useWholesale);
+    }
+  }
+
+  /**
+   * Actualiza el switch global de modalidad de compra y sincroniza todas las tarjetas.
+   * @param {'retail' | 'wholesale'} mode
+   */
+  function setPurchaseMode(mode) {
+    currentGlobalMode = mode === 'wholesale' ? 'wholesale' : 'retail';
+    const isWholesale = currentGlobalMode === 'wholesale';
+
+    if (priceSwitch) {
+      priceSwitch.dataset.active = currentGlobalMode;
+    }
+
+    if (modeSwitch) {
+      modeSwitch.setAttribute('aria-checked', String(isWholesale));
+    }
+
+    if (retailBtn) {
+      retailBtn.classList.toggle('price-pill--active', !isWholesale);
+      retailBtn.setAttribute('aria-pressed', String(!isWholesale));
+    }
+
+    if (wholesaleBtn) {
+      wholesaleBtn.classList.toggle('price-pill--active', isWholesale);
+      wholesaleBtn.setAttribute('aria-pressed', String(isWholesale));
+    }
+
+    productCards.forEach(updateCardPrice);
+  }
+
+  productCards.forEach((card) => {
+    const decreaseBtn = card.querySelector('.qty-counter__btn[data-action="decrease"]');
+    const increaseBtn = card.querySelector('.qty-counter__btn[data-action="increase"]');
+    const valueEl = card.querySelector('.qty-counter__value');
+
+    if (!decreaseBtn || !increaseBtn || !valueEl) return;
+
+    function setQuantity(nextQty) {
+      const qty = Math.max(0, nextQty);
+      valueEl.textContent = String(qty);
+      decreaseBtn.setAttribute('aria-disabled', String(qty === 0));
+      updateCardPrice(card);
+    }
+
+    decreaseBtn.addEventListener('click', () => {
+      const currentQty = Number(valueEl.textContent) || 0;
+      if (currentQty <= 0) return;
+      setQuantity(currentQty - 1);
     });
 
-    // Resalta el precio correspondiente en todas las cards de prendas
-    retailPrices.forEach((el) => {
-      el.classList.toggle('price-value--active', !isWholesale);
+    increaseBtn.addEventListener('click', () => {
+      const currentQty = Number(valueEl.textContent) || 0;
+      setQuantity(currentQty + 1);
     });
 
-    wholesalePrices.forEach((el) => {
-      el.classList.toggle('price-value--active', isWholesale);
+    setQuantity(0);
+  });
+
+  if (modeSwitch) {
+    modeSwitch.addEventListener('click', () => {
+      const isCurrentlyWholesale = modeSwitch.getAttribute('aria-checked') === 'true';
+      setPurchaseMode(isCurrentlyWholesale ? 'retail' : 'wholesale');
     });
   }
 
-  pills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      setPriceMode(pill.dataset.mode);
-    });
-  });
+  if (retailBtn) {
+    retailBtn.addEventListener('click', () => setPurchaseMode('retail'));
+  }
+
+  if (wholesaleBtn) {
+    wholesaleBtn.addEventListener('click', () => setPurchaseMode('wholesale'));
+  }
 
   // Estado inicial: Detal activo
-  setPriceMode('retail');
+  setPurchaseMode('retail');
 })();

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrito de Compras · bodyloveu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="carrito.css" />
+</head>
+
+<body>
+    <!-- Barra superior de marca -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header__inner">
+            <div class="header__brand-group">
+                <a href="index.html" class="brand-logo" aria-label="bodyloveu inicio">
+                    <span class="brand-logo__word">bodylove<span class="brand-logo__u">u</span><span
+                            class="brand-logo__heart" aria-hidden="true">♥</span></span>
+                    <span class="brand-logo__tag">TIENDA DE ROPA</span>
+                </a>
+                <a href="index.html#catalogo" class="nav-link nav-link--catalog">Catálogo</a>
+            </div>
+
+            <div class="header__actions" aria-label="Acciones de tienda">
+                <button type="button" id="headerCartBtn" class="icon-btn" aria-label="Abrir carrito de compras"
+                    title="Abrir carrito">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </button>
+
+                <a href="login.html" class="icon-btn" aria-label="Iniciar sesión" title="Iniciar sesión">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 21a8 8 0 0 0-16 0"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Vista base cuando el right-bar se cierra -->
+    <main class="cart-page-preview">
+        <section class="cart-preview-card" aria-labelledby="previewTitle">
+            <span class="cart-preview-badge">Resumen de compra</span>
+            <h1 id="previewTitle" class="cart-preview-title">Carrito de compras</h1>
+            <p class="cart-preview-text">
+                Revisa el detalle de tus vestidos seleccionados, ajusta cantidades o aplica un código de descuento antes
+                de
+                pagar tu pedido.
+            </p>
+            <button type="button" id="openCartBtn" class="btn-open-cart">
+                Abrir carrito
+            </button>
+        </section>
+    </main>
+
+    <!-- Fondo oscuro al desplegar el carrito -->
+    <div class="cart-overlay cart-overlay--visible" id="cartOverlay" aria-hidden="true"></div>
+
+    <!-- Right-bar desplegable del carrito -->
+    <aside class="cart-drawer cart-drawer--open" id="cartDrawer" role="dialog" aria-modal="true"
+        aria-labelledby="cartDrawerTitle">
+        <div class="cart-drawer__header">
+            <div class="cart-drawer__title-group">
+                <h2 id="cartDrawerTitle" class="cart-drawer__title">Tu carrito</h2>
+                <span id="cartItemCountBadge" class="cart-drawer__count">4 prendas</span>
+            </div>
+
+            <button type="button" id="closeCartBtn" class="cart-drawer__close" aria-label="Cerrar carrito">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="cart-drawer__body" id="cartItemsContainer">
+            <!-- Prenda 1 -->
+            <article class="cart-item" data-unit-retail="15" data-unit-wholesale="11.5">
+                <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.34 (1).jpeg"
+                    alt="Vestido 001 maxi con nudo frontal" class="cart-item__img" />
+                <div class="cart-item__content">
+                    <div class="cart-item__top">
+                        <h3 class="cart-item__name">Vestido 001</h3>
+                        <button type="button" class="cart-item__remove" aria-label="Eliminar Vestido 001 del carrito"
+                            title="Eliminar prenda">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                <path d="M10 11v6"></path>
+                                <path d="M14 11v6"></path>
+                                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="cart-item__variant">Fucsia - Talla M</p>
+
+                    <div class="cart-item__bottom">
+                        <div class="cart-item__price-group">
+                            <span class="cart-item__price">$30,00</span>
+                            <span class="cart-item__unit">$15,00 c/u (al detal)</span>
+                        </div>
+
+                        <div class="cart-qty" role="group" aria-label="Cantidad de Vestido 001">
+                            <button type="button" class="cart-qty__btn" data-action="decrease"
+                                aria-label="Restar Vestido 001">−</button>
+                            <span class="cart-qty__value" aria-live="polite">2</span>
+                            <button type="button" class="cart-qty__btn" data-action="increase"
+                                aria-label="Sumar Vestido 001">+</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Prenda 2 -->
+            <article class="cart-item" data-unit-retail="15" data-unit-wholesale="11.5">
+                <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.34.jpeg" alt="Vestido 002 asimétrico de un hombro"
+                    class="cart-item__img" />
+                <div class="cart-item__content">
+                    <div class="cart-item__top">
+                        <h3 class="cart-item__name">Vestido 002</h3>
+                        <button type="button" class="cart-item__remove" aria-label="Eliminar Vestido 002 del carrito"
+                            title="Eliminar prenda">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                <path d="M10 11v6"></path>
+                                <path d="M14 11v6"></path>
+                                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="cart-item__variant">Negro - Talla S</p>
+
+                    <div class="cart-item__bottom">
+                        <div class="cart-item__price-group">
+                            <span class="cart-item__price">$15,00</span>
+                            <span class="cart-item__unit">$15,00 c/u (al detal)</span>
+                        </div>
+
+                        <div class="cart-qty" role="group" aria-label="Cantidad de Vestido 002">
+                            <button type="button" class="cart-qty__btn" data-action="decrease"
+                                aria-label="Restar Vestido 002" aria-disabled="true">−</button>
+                            <span class="cart-qty__value" aria-live="polite">1</span>
+                            <button type="button" class="cart-qty__btn" data-action="increase"
+                                aria-label="Sumar Vestido 002">+</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Prenda 3 -->
+            <article class="cart-item" data-unit-retail="15" data-unit-wholesale="11.5">
+                <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.33.jpeg"
+                    alt="Vestido 005 largo sirena tirantes finos" class="cart-item__img" />
+                <div class="cart-item__content">
+                    <div class="cart-item__top">
+                        <h3 class="cart-item__name">Vestido 005</h3>
+                        <button type="button" class="cart-item__remove" aria-label="Eliminar Vestido 005 del carrito"
+                            title="Eliminar prenda">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                <path d="M10 11v6"></path>
+                                <path d="M14 11v6"></path>
+                                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="cart-item__variant">Vino - Talla L</p>
+
+                    <div class="cart-item__bottom">
+                        <div class="cart-item__price-group">
+                            <span class="cart-item__price">$15,00</span>
+                            <span class="cart-item__unit">$15,00 c/u (al detal)</span>
+                        </div>
+
+                        <div class="cart-qty" role="group" aria-label="Cantidad de Vestido 005">
+                            <button type="button" class="cart-qty__btn" data-action="decrease"
+                                aria-label="Restar Vestido 005" aria-disabled="true">−</button>
+                            <span class="cart-qty__value" aria-live="polite">1</span>
+                            <button type="button" class="cart-qty__btn" data-action="increase"
+                                aria-label="Sumar Vestido 005">+</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Estado vacío -->
+            <div class="cart-empty" id="cartEmptyState">
+                <p class="cart-empty__title">Tu carrito está vacío</p>
+                <p>Agrega vestidos desde el catálogo para ver el detalle de tu pedido aquí.</p>
+            </div>
+        </div>
+
+        <!-- Pie del carrito: código de descuento, total y botón pagar pedido -->
+        <div class="cart-drawer__footer">
+            <div class="discount-box">
+                <form id="discountForm" class="discount-form" action="#" method="post">
+                    <input type="text" id="discountCodeInput" class="discount-input"
+                        placeholder="Código de descuento (ej. BODYLOVE10)" aria-label="Código de descuento" />
+                    <button type="submit" class="btn-apply-discount">Aplicar</button>
+                </form>
+                <p id="discountFeedback" class="discount-feedback" role="status"></p>
+            </div>
+
+            <div class="cart-summary">
+                <div class="cart-summary__row">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$60,00</span>
+                </div>
+                <div class="cart-summary__row cart-summary__row--discount" id="discountRow" style="display: none;">
+                    <span>Descuento (<span id="discountCodeLabel"></span>)</span>
+                    <span id="cartDiscountAmount">-$0,00</span>
+                </div>
+                <div class="cart-summary__total">
+                    <span>Total</span>
+                    <strong id="cartTotal">$60,00</strong>
+                </div>
+            </div>
+
+            <button type="button" id="payOrderBtn" class="btn-pay">Pagar pedido</button>
+            <p id="payFeedback" class="pay-feedback" role="status"></p>
+        </div>
+    </aside>
+
+    <script>
+        (function () {
+            const cartDrawer = document.getElementById('cartDrawer');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const openCartBtn = document.getElementById('openCartBtn');
+            const headerCartBtn = document.getElementById('headerCartBtn');
+            const closeCartBtn = document.getElementById('closeCartBtn');
+            const cartItemsContainer = document.getElementById('cartItemsContainer');
+            const cartEmptyState = document.getElementById('cartEmptyState');
+            const cartItemCountBadge = document.getElementById('cartItemCountBadge');
+            const cartSubtotalEl = document.getElementById('cartSubtotal');
+            const discountRow = document.getElementById('discountRow');
+            const discountCodeLabel = document.getElementById('discountCodeLabel');
+            const cartDiscountAmountEl = document.getElementById('cartDiscountAmount');
+            const cartTotalEl = document.getElementById('cartTotal');
+            const discountForm = document.getElementById('discountForm');
+            const discountCodeInput = document.getElementById('discountCodeInput');
+            const discountFeedback = document.getElementById('discountFeedback');
+            const payOrderBtn = document.getElementById('payOrderBtn');
+            const payFeedback = document.getElementById('payFeedback');
+
+            const DISCOUNT_CODES = {
+                BODYLOVE10: 0.1,
+                MAYOR5: 0.05,
+            };
+
+            let appliedDiscountCode = '';
+            let appliedDiscountRate = 0;
+
+            function formatCurrency(value) {
+                return `$${value.toFixed(2).replace('.', ',')}`;
+            }
+
+            function openCart() {
+                cartDrawer.classList.add('cart-drawer--open');
+                cartOverlay.classList.add('cart-overlay--visible');
+                cartOverlay.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeCart() {
+                cartDrawer.classList.remove('cart-drawer--open');
+                cartOverlay.classList.remove('cart-overlay--visible');
+                cartOverlay.setAttribute('aria-hidden', 'true');
+            }
+
+            function recalculateCart() {
+                const items = Array.from(cartItemsContainer.querySelectorAll('.cart-item'));
+                let totalUnits = 0;
+                let subtotal = 0;
+
+                items.forEach((item) => {
+                    const qtyEl = item.querySelector('.cart-qty__value');
+                    const qty = Math.max(1, Number(qtyEl.textContent) || 1);
+                    totalUnits += qty;
+                });
+
+                const isWholesaleOrder = totalUnits >= 3;
+
+                items.forEach((item) => {
+                    const qtyEl = item.querySelector('.cart-qty__value');
+                    const decreaseBtn = item.querySelector('.cart-qty__btn[data-action="decrease"]');
+                    const priceEl = item.querySelector('.cart-item__price');
+                    const unitEl = item.querySelector('.cart-item__unit');
+
+                    const qty = Math.max(1, Number(qtyEl.textContent) || 1);
+                    const retailPrice = Number(item.dataset.unitRetail) || 15;
+                    const wholesalePrice = Number(item.dataset.unitWholesale) || 11.5;
+                    const unitPrice = qty >= 3 || isWholesaleOrder ? wholesalePrice : retailPrice;
+                    const lineTotal = unitPrice * qty;
+
+                    subtotal += lineTotal;
+
+                    if (decreaseBtn) {
+                        decreaseBtn.setAttribute('aria-disabled', String(qty <= 1));
+                    }
+                    if (priceEl) {
+                        priceEl.textContent = formatCurrency(lineTotal);
+                    }
+                    if (unitEl) {
+                        const modeText = unitPrice === wholesalePrice ? 'al mayor' : 'al detal';
+                        unitEl.textContent = `${formatCurrency(unitPrice)} c/u (${modeText})`;
+                    }
+                });
+
+                const discountAmount = subtotal * appliedDiscountRate;
+                const total = Math.max(0, subtotal - discountAmount);
+
+                cartItemCountBadge.textContent = `${totalUnits} ${totalUnits === 1 ? 'prenda' : 'prendas'}`;
+                cartSubtotalEl.textContent = formatCurrency(subtotal);
+
+                if (appliedDiscountRate > 0 && subtotal > 0) {
+                    discountRow.style.display = 'flex';
+                    discountCodeLabel.textContent = appliedDiscountCode;
+                    cartDiscountAmountEl.textContent = `-${formatCurrency(discountAmount)}`;
+                } else {
+                    discountRow.style.display = 'none';
+                }
+
+                cartTotalEl.textContent = formatCurrency(total);
+
+                const isEmpty = items.length === 0;
+                cartEmptyState.classList.toggle('cart-empty--visible', isEmpty);
+                payOrderBtn.disabled = isEmpty;
+            }
+
+            cartItemsContainer.addEventListener('click', (event) => {
+                const removeBtn = event.target.closest('.cart-item__remove');
+                if (removeBtn) {
+                    const item = removeBtn.closest('.cart-item');
+                    if (item) {
+                        item.remove();
+                        payFeedback.style.display = 'none';
+                        recalculateCart();
+                    }
+                    return;
+                }
+
+                const qtyBtn = event.target.closest('.cart-qty__btn');
+                if (!qtyBtn) return;
+
+                const item = qtyBtn.closest('.cart-item');
+                const qtyEl = item ? item.querySelector('.cart-qty__value') : null;
+                if (!qtyEl) return;
+
+                const currentQty = Math.max(1, Number(qtyEl.textContent) || 1);
+                const action = qtyBtn.dataset.action;
+
+                if (action === 'decrease') {
+                    if (currentQty <= 1) return;
+                    qtyEl.textContent = String(currentQty - 1);
+                } else if (action === 'increase') {
+                    qtyEl.textContent = String(currentQty + 1);
+                }
+
+                payFeedback.style.display = 'none';
+                recalculateCart();
+            });
+
+            discountForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const code = discountCodeInput.value.trim().toUpperCase();
+
+                if (!code) {
+                    appliedDiscountCode = '';
+                    appliedDiscountRate = 0;
+                    discountFeedback.textContent = 'Ingresa un código de descuento.';
+                    discountFeedback.classList.remove('discount-feedback--ok');
+                    discountFeedback.style.display = 'block';
+                    recalculateCart();
+                    return;
+                }
+
+                if (DISCOUNT_CODES[code]) {
+                    appliedDiscountCode = code;
+                    appliedDiscountRate = DISCOUNT_CODES[code];
+                    discountFeedback.textContent = `Código ${code} aplicado (${Math.round(appliedDiscountRate * 100)}% de descuento).`;
+                    discountFeedback.classList.add('discount-feedback--ok');
+                    discountFeedback.style.display = 'block';
+                } else {
+                    appliedDiscountCode = '';
+                    appliedDiscountRate = 0;
+                    discountFeedback.textContent = 'Código inválido. Prueba con BODYLOVE10.';
+                    discountFeedback.classList.remove('discount-feedback--ok');
+                    discountFeedback.style.display = 'block';
+                }
+
+                recalculateCart();
+            });
+
+            payOrderBtn.addEventListener('click', () => {
+                payFeedback.textContent = `Pedido listo para procesar por ${cartTotalEl.textContent}.`;
+                payFeedback.style.display = 'block';
+            });
+
+            openCartBtn.addEventListener('click', openCart);
+            headerCartBtn.addEventListener('click', openCart);
+            closeCartBtn.addEventListener('click', closeCart);
+            cartOverlay.addEventListener('click', closeCart);
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && cartDrawer.classList.contains('cart-drawer--open')) {
+                    closeCart();
+                }
+            });
+
+            recalculateCart();
+        })();
+    </script>
+</body>
+
+</html>
