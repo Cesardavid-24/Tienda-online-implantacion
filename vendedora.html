@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Vendedora · bodyloveu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="vendedora.css" />
+</head>
+
+<body>
+    <!-- Barra superior de marca -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header__inner">
+            <div class="header__brand-group">
+                <a href="index.html" class="brand-logo" aria-label="bodyloveu inicio">
+                    <span class="brand-logo__word">bodylove<span class="brand-logo__u">u</span><span
+                            class="brand-logo__heart" aria-hidden="true">♥</span></span>
+                    <span class="brand-logo__tag">TIENDA DE ROPA</span>
+                </a>
+                <a href="index.html#catalogo" class="nav-link nav-link--catalog">Catálogo</a>
+            </div>
+
+            <form class="header__search" role="search" aria-label="Buscar en panel de ventas">
+                <input type="search" id="sellerGlobalSearch" class="search-input"
+                    placeholder="Buscar vestido, clienta o número de pedido..."
+                    aria-label="Buscar vestido, clienta o número de pedido" />
+                <button type="submit" class="search-btn" aria-label="Buscar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="header__actions" aria-label="Acciones de vendedora">
+                <a href="index.html" class="icon-btn" aria-label="Ver tienda" title="Ver tienda">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </a>
+
+                <span class="icon-btn icon-btn--profile" aria-label="Vendedora activa" title="Vendedor · Turno Hoy">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 21a8 8 0 0 0-16 0"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </span>
+
+                <a href="login.html" class="icon-btn" aria-label="Cerrar sesión" title="Cerrar sesión">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout principal: Sidebar ciruela + Vistas independientes -->
+    <div class="seller-layout">
+        <aside class="seller-sidebar" id="sellerSidebar" aria-label="Menú de vendedora">
+            <div class="sidebar-top">
+                <div class="shift-badge">
+                    <span class="shift-badge__dot" aria-hidden="true"></span>
+                    <div class="shift-badge__info">
+                        <strong class="shift-badge__title">Vendedor · Turno Hoy</strong>
+                        <span class="shift-badge__meta">Punto de venta activo</span>
+                    </div>
+                </div>
+
+                <span class="sidebar-section-label">Menú de ventas</span>
+                <nav class="sidebar-nav" aria-label="Vistas de vendedora">
+                    <button type="button" class="sidebar-link sidebar-link--active" data-view="ventas"
+                        aria-current="page">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                        <span>Ventas</span>
+                    </button>
+
+                    <button type="button" class="sidebar-link" data-view="consultar-stock">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                            </path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                        <span>Consultar stock</span>
+                    </button>
+
+                    <button type="button" class="sidebar-link" data-view="mis-pedidos">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span>Mis pedidos</span>
+                    </button>
+
+                    <button type="button" class="sidebar-link" data-view="notas-entrega">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <span>Notas de entrega</span>
+                    </button>
+
+                    <a href="index.html#catalogo" class="sidebar-link">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                        <span>Catálogo</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="sidebar-link sidebar-link--logout">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Cerrar sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="seller-main">
+            <!-- =========================================================
+                 VISTA 1: VENTAS (ACTIVA POR DEFECTO — SOLO HEADER + 4 KPIs)
+                 ========================================================= -->
+            <section id="view-ventas" class="seller-view view--active" aria-labelledby="title-ventas">
+                <header class="panel-header">
+                    <div>
+                        <span class="panel-kicker">Atención en tienda · Turno hoy</span>
+                        <h1 id="title-ventas" class="panel-title">Ventas</h1>
+                        <p class="panel-subtitle">Resumen comercial del turno y registro rápido de nuevas ventas.</p>
+                    </div>
+                    <button type="button" class="btn-seller">+ Nueva venta</button>
+                </header>
+
+                <div class="kpi-grid" aria-label="Indicadores de ventas del turno">
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Ventas de hoy</span>
+                        <strong class="kpi-card__value">$190,00</strong>
+                        <span class="kpi-card__meta">15 prendas vendidas</span>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Pedidos activos</span>
+                        <strong class="kpi-card__value">5</strong>
+                        <span class="kpi-card__meta">3 pagados · 2 en curso</span>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Al detal ($15)</span>
+                        <strong class="kpi-card__value">5 uds</strong>
+                        <span class="kpi-card__meta">$75,00 en pedidos</span>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Al mayor ($11,50)</span>
+                        <strong class="kpi-card__value">10 uds</strong>
+                        <span class="kpi-card__meta">$115,00 en pedidos</span>
+                    </article>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 VISTA 2: CONSULTAR STOCK (SECCIÓN APARTE)
+                 ========================================================= -->
+            <section id="view-consultar-stock" class="seller-view" aria-labelledby="title-consultar-stock">
+                <header class="panel-header">
+                    <div>
+                        <span class="panel-kicker">Disponibilidad en tienda · Talla Única</span>
+                        <h1 id="title-consultar-stock" class="panel-title">Consultar stock</h1>
+                        <p class="panel-subtitle">Verifica las existencias disponibles de cada vestido por referencia y
+                            color.</p>
+                    </div>
+                    <button type="button" class="btn-seller">+ Nueva prenda</button>
+                </header>
+
+                <div class="seller-card">
+                    <div class="seller-card__head">
+                        <div>
+                            <h2 class="seller-card__title">Catálogo de existencias</h2>
+                            <p class="seller-card__subtitle">Vestidos 001 a 008 disponibles en presentación Talla Única.
+                            </p>
+                        </div>
+                        <span class="seller-card__meta">Detal $15 · Mayor $11,50</span>
+                    </div>
+
+                    <div class="stock-toolbar" role="region" aria-label="Filtros de disponibilidad">
+                        <div class="stock-search-bar">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <input type="search" id="stockSearchInput" class="stock-search-input"
+                                placeholder="Buscar por vestido o referencia (ej. Ref. 001)..."
+                                aria-label="Buscar vestido o referencia" />
+                        </div>
+
+                        <select id="stockColorFilter" class="stock-filter-select" aria-label="Filtrar por color">
+                            <option value="">Color: Todos</option>
+                            <option value="negro">Negro</option>
+                            <option value="vino">Vino</option>
+                            <option value="rojo">Rojo</option>
+                            <option value="blanco">Blanco</option>
+                            <option value="verde-oscuro">Verde oscuro</option>
+                            <option value="azul-rey">Azul rey</option>
+                            <option value="marron-oscuro">Marrón oscuro</option>
+                            <option value="nude">Nude</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="seller-table seller-table--stock">
+                            <thead>
+                                <tr>
+                                    <th>Prenda</th>
+                                    <th>Colores</th>
+                                    <th>Talla</th>
+                                    <th>Stock</th>
+                                    <th>Detal / Mayor</th>
+                                    <th>Estado</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="stock-table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.34 (1).jpeg"
+                                                alt="Vestido 001" class="stock-table-thumb" />
+                                            <div class="client-cell">
+                                                <span class="client-cell__name">Vestido 001</span>
+                                                <span class="client-cell__meta">Ref. 001 · Maxi nudo frontal</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="stock-card__colors" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #0B0B0C;" title="Negro"></span>
+                                            <span class="color-dot" style="--dot-color: #5C0609;" title="Vino"></span>
+                                            <span class="color-dot" style="--dot-color: #B80F14;" title="Rojo"></span>
+                                            <span class="color-dot" style="--dot-color: #FFFFFF;" title="Blanco"></span>
+                                            <span class="color-dot" style="--dot-color: #B5836B;" title="Nude"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>24 uds</strong></td>
+                                    <td>$15 / $11,50</td>
+                                    <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                    <td><button type="button" class="btn-note"
+                                            data-open-modal="editGarmentModal">Editar</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="stock-table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.34.jpeg"
+                                                alt="Vestido 002" class="stock-table-thumb" />
+                                            <div class="client-cell">
+                                                <span class="client-cell__name">Vestido 002</span>
+                                                <span class="client-cell__meta">Ref. 002 · Asimétrico un hombro</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="stock-card__colors" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #0B0B0C;" title="Negro"></span>
+                                            <span class="color-dot" style="--dot-color: #0C3B24;"
+                                                title="Verde oscuro"></span>
+                                            <span class="color-dot" style="--dot-color: #0D18A6;"
+                                                title="Azul rey"></span>
+                                            <span class="color-dot" style="--dot-color: #33140E;"
+                                                title="Marrón oscuro"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>18 uds</strong></td>
+                                    <td>$15 / $11,50</td>
+                                    <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                    <td><button type="button" class="btn-note"
+                                            data-open-modal="editGarmentModal">Editar</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="stock-table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.33 (2).jpeg"
+                                                alt="Vestido 003" class="stock-table-thumb" />
+                                            <div class="client-cell">
+                                                <span class="client-cell__name">Vestido 003</span>
+                                                <span class="client-cell__meta">Ref. 003 · Maxi escote en V</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="stock-card__colors" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #5C0609;" title="Vino"></span>
+                                            <span class="color-dot" style="--dot-color: #B80F14;" title="Rojo"></span>
+                                            <span class="color-dot" style="--dot-color: #0B0B0C;" title="Negro"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>3 uds</strong></td>
+                                    <td>$15 / $11,50</td>
+                                    <td><span class="status-pill status-pill--warn">Bajo stock</span></td>
+                                    <td><button type="button" class="btn-note"
+                                            data-open-modal="editGarmentModal">Editar</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="stock-table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.33 (1).jpeg"
+                                                alt="Vestido 004" class="stock-table-thumb" />
+                                            <div class="client-cell">
+                                                <span class="client-cell__name">Vestido 004</span>
+                                                <span class="client-cell__meta">Ref. 004 · Midi manga larga</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="stock-card__colors" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #0B0B0C;" title="Negro"></span>
+                                            <span class="color-dot" style="--dot-color: #FFFFFF;" title="Blanco"></span>
+                                            <span class="color-dot" style="--dot-color: #33140E;"
+                                                title="Marrón oscuro"></span>
+                                            <span class="color-dot" style="--dot-color: #B5836B;" title="Nude"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>15 uds</strong></td>
+                                    <td>$15 / $11,50</td>
+                                    <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                    <td><button type="button" class="btn-note"
+                                            data-open-modal="editGarmentModal">Editar</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="stock-table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.33.jpeg"
+                                                alt="Vestido 005" class="stock-table-thumb" />
+                                            <div class="client-cell">
+                                                <span class="client-cell__name">Vestido 005</span>
+                                                <span class="client-cell__meta">Ref. 005 · Sirena tirantes finos</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="stock-card__colors" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #5C0609;" title="Vino"></span>
+                                            <span class="color-dot" style="--dot-color: #0C3B24;"
+                                                title="Verde oscuro"></span>
+                                            <span class="color-dot" style="--dot-color: #0D18A6;"
+                                                title="Azul rey"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>0 uds</strong></td>
+                                    <td>$15 / $11,50</td>
+                                    <td><span class="status-pill status-pill--danger">Agotado</span></td>
+                                    <td><button type="button" class="btn-note"
+                                            data-open-modal="editGarmentModal">Editar</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="stock-table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.32.jpeg"
+                                                alt="Vestido 006" class="stock-table-thumb" />
+                                            <div class="client-cell">
+                                                <span class="client-cell__name">Vestido 006</span>
+                                                <span class="client-cell__meta">Ref. 006 · Maxi cuello alto</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="stock-card__colors" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #0B0B0C;" title="Negro"></span>
+                                            <span class="color-dot" style="--dot-color: #B80F14;" title="Rojo"></span>
+                                            <span class="color-dot" style="--dot-color: #B5836B;" title="Nude"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>20 uds</strong></td>
+                                    <td>$15 / $11,50</td>
+                                    <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                    <td><button type="button" class="btn-note"
+                                            data-open-modal="editGarmentModal">Editar</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="stock-table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.31.jpeg"
+                                                alt="Vestido 007" class="stock-table-thumb" />
+                                            <div class="client-cell">
+                                                <span class="client-cell__name">Vestido 007</span>
+                                                <span class="client-cell__meta">Ref. 007 · Sirena hombros libres</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="stock-card__colors" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #0B0B0C;" title="Negro"></span>
+                                            <span class="color-dot" style="--dot-color: #5C0609;" title="Vino"></span>
+                                            <span class="color-dot" style="--dot-color: #0D18A6;"
+                                                title="Azul rey"></span>
+                                            <span class="color-dot" style="--dot-color: #FFFFFF;" title="Blanco"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>9 uds</strong></td>
+                                    <td>$15 / $11,50</td>
+                                    <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                    <td><button type="button" class="btn-note"
+                                            data-open-modal="editGarmentModal">Editar</button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="stock-table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.30.jpeg"
+                                                alt="Vestido 008" class="stock-table-thumb" />
+                                            <div class="client-cell">
+                                                <span class="client-cell__name">Vestido 008</span>
+                                                <span class="client-cell__meta">Ref. 008 · Midi cuello redondo</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="stock-card__colors" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #0C3B24;"
+                                                title="Verde oscuro"></span>
+                                            <span class="color-dot" style="--dot-color: #33140E;"
+                                                title="Marrón oscuro"></span>
+                                            <span class="color-dot" style="--dot-color: #B5836B;" title="Nude"></span>
+                                            <span class="color-dot" style="--dot-color: #0B0B0C;" title="Negro"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>16 uds</strong></td>
+                                    <td>$15 / $11,50</td>
+                                    <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                    <td><button type="button" class="btn-note"
+                                            data-open-modal="editGarmentModal">Editar</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Modal centrado de edición de prenda (oculto por defecto; activar con .edit-modal-overlay--open o data-open="true") -->
+                <div class="edit-modal-overlay" id="editGarmentModal" data-open="false" aria-hidden="true">
+                    <div class="edit-modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+                        <header class="edit-modal__header">
+                            <div>
+                                <span class="edit-modal__kicker">Catálogo · Consultar stock</span>
+                                <h2 id="editModalTitle" class="edit-modal__title">Editar prenda</h2>
+                            </div>
+                            <button type="button" class="edit-modal__close" aria-label="Cerrar modal de edición">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </header>
+
+                        <form class="edit-modal__body" action="#" method="post">
+                            <div class="edit-modal__grid">
+                                <!-- Columna izquierda: foto, referencia, colores con hex y Talla Única -->
+                                <aside class="edit-modal__preview">
+                                    <div class="edit-modal__photo-wrap">
+                                        <span class="edit-modal__ref-badge">Ref. 003</span>
+                                        <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.33 (2).jpeg"
+                                            alt="Vestido 003 maxi escote en V" class="edit-modal__photo" />
+                                    </div>
+
+                                    <div class="edit-modal__meta-row">
+                                        <span class="edit-modal__meta-label">Talla fija</span>
+                                        <span class="size-tag">Talla Única</span>
+                                    </div>
+
+                                    <div class="edit-modal__colors-block">
+                                        <span class="edit-modal__meta-label">Colores disponibles (Hex)</span>
+                                        <ul class="edit-color-list">
+                                            <li class="edit-color-item">
+                                                <span class="color-dot" style="--dot-color: #0B0B0C;"></span>
+                                                <span class="edit-color-item__name">Negro</span>
+                                                <code class="edit-color-item__hex">#0B0B0C</code>
+                                            </li>
+                                            <li class="edit-color-item">
+                                                <span class="color-dot" style="--dot-color: #5C0609;"></span>
+                                                <span class="edit-color-item__name">Vino</span>
+                                                <code class="edit-color-item__hex">#5C0609</code>
+                                            </li>
+                                            <li class="edit-color-item">
+                                                <span class="color-dot" style="--dot-color: #B80F14;"></span>
+                                                <span class="edit-color-item__name">Rojo</span>
+                                                <code class="edit-color-item__hex">#B80F14</code>
+                                            </li>
+                                            <li class="edit-color-item">
+                                                <span class="color-dot" style="--dot-color: #FFFFFF;"></span>
+                                                <span class="edit-color-item__name">Blanco</span>
+                                                <code class="edit-color-item__hex">#FFFFFF</code>
+                                            </li>
+                                            <li class="edit-color-item">
+                                                <span class="color-dot" style="--dot-color: #0C3B24;"></span>
+                                                <span class="edit-color-item__name">Verde oscuro</span>
+                                                <code class="edit-color-item__hex">#0C3B24</code>
+                                            </li>
+                                            <li class="edit-color-item">
+                                                <span class="color-dot" style="--dot-color: #0D18A6;"></span>
+                                                <span class="edit-color-item__name">Azul rey</span>
+                                                <code class="edit-color-item__hex">#0D18A6</code>
+                                            </li>
+                                            <li class="edit-color-item">
+                                                <span class="color-dot" style="--dot-color: #33140E;"></span>
+                                                <span class="edit-color-item__name">Marrón oscuro</span>
+                                                <code class="edit-color-item__hex">#33140E</code>
+                                            </li>
+                                            <li class="edit-color-item">
+                                                <span class="color-dot" style="--dot-color: #B5836B;"></span>
+                                                <span class="edit-color-item__name">Nude</span>
+                                                <code class="edit-color-item__hex">#B5836B</code>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </aside>
+
+                                <!-- Columna derecha: campos de edición -->
+                                <div class="edit-modal__fields">
+                                    <div class="edit-form-group">
+                                        <label for="edit-garment-name" class="edit-form-label">Nombre de la
+                                            prenda</label>
+                                        <input type="text" id="edit-garment-name" name="name" class="edit-form-input"
+                                            value="Vestido 003 · Maxi escote en V" required />
+                                    </div>
+
+                                    <div class="edit-form-row">
+                                        <div class="edit-form-group">
+                                            <label for="edit-garment-stock" class="edit-form-label">Unidades disponibles
+                                                (Stock)</label>
+                                            <input type="number" id="edit-garment-stock" name="stock"
+                                                class="edit-form-input" min="0" value="3" required />
+                                        </div>
+
+                                        <div class="edit-form-group">
+                                            <label for="edit-garment-status" class="edit-form-label">Estado</label>
+                                            <select id="edit-garment-status" name="status" class="edit-form-input">
+                                                <option value="disponible">Disponible</option>
+                                                <option value="bajo-stock" selected>Bajo stock</option>
+                                                <option value="agotado">Agotado</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="edit-form-row">
+                                        <div class="edit-form-group">
+                                            <label for="edit-price-retail" class="edit-form-label">Precio Detal
+                                                ($)</label>
+                                            <input type="number" id="edit-price-retail" name="price_retail"
+                                                class="edit-form-input" min="0" step="0.50" value="15.00" required />
+                                        </div>
+
+                                        <div class="edit-form-group">
+                                            <label for="edit-price-wholesale" class="edit-form-label">Precio Mayor
+                                                ($)</label>
+                                            <input type="number" id="edit-price-wholesale" name="price_wholesale"
+                                                class="edit-form-input" min="0" step="0.50" value="11.50" required />
+                                        </div>
+                                    </div>
+
+                                    <!-- Bloque informativo de referencia en Bs. -->
+                                    <div class="edit-bs-box" aria-label="Referencia en bolívares">
+                                        <div class="edit-bs-box__head">
+                                            <span class="edit-bs-box__title">Referencia en Bolívares (Bs.)</span>
+                                            <span class="edit-bs-box__badge">Tasa BCV ref.</span>
+                                        </div>
+                                        <div class="edit-bs-box__grid">
+                                            <div class="edit-bs-item">
+                                                <span class="edit-bs-item__label">Detal ($15,00)</span>
+                                                <strong class="edit-bs-item__value">Bs. 750,00</strong>
+                                            </div>
+                                            <div class="edit-bs-item">
+                                                <span class="edit-bs-item__label">Mayor ($11,50)</span>
+                                                <strong class="edit-bs-item__value">Bs. 575,00</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <footer class="edit-modal__footer">
+                                <button type="button" class="btn-modal-cancel">Cancelar</button>
+                                <button type="submit" class="btn-seller">Guardar cambios</button>
+                            </footer>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 VISTA 3: MIS PEDIDOS (SECCIÓN APARTE)
+                 ========================================================= -->
+            <section id="view-mis-pedidos" class="seller-view" aria-labelledby="title-mis-pedidos">
+                <header class="panel-header">
+                    <div>
+                        <span class="panel-kicker">Seguimiento comercial</span>
+                        <h1 id="title-mis-pedidos" class="panel-title">Mis pedidos</h1>
+                        <p class="panel-subtitle">Historial de ventas y pedidos registrados durante tu turno.</p>
+                    </div>
+                </header>
+
+                <div class="seller-card">
+                    <div class="seller-card__head">
+                        <div>
+                            <h2 class="seller-card__title">Últimas ventas y pedidos</h2>
+                            <p class="seller-card__subtitle">Detalle por modalidad, cantidad, total y estado actual.</p>
+                        </div>
+                        <span class="seller-card__meta">5 pedidos recientes</span>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="seller-table">
+                            <thead>
+                                <tr>
+                                    <th>Pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Modalidad</th>
+                                    <th>Cantidad</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#V-1028</td>
+                                    <td>
+                                        <div class="client-cell">
+                                            <span class="client-cell__name">María Pérez</span>
+                                            <span class="client-cell__meta">Barquisimeto · Centro</span>
+                                        </div>
+                                    </td>
+                                    <td>Al mayor ($11,50)</td>
+                                    <td>6 vestidos</td>
+                                    <td><strong>$69,00</strong></td>
+                                    <td><span class="status-pill status-pill--ok">Pagado</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#V-1027</td>
+                                    <td>
+                                        <div class="client-cell">
+                                            <span class="client-cell__name">Camila Rojas</span>
+                                            <span class="client-cell__meta">Cabudare · Retiro en tienda</span>
+                                        </div>
+                                    </td>
+                                    <td>Al detal ($15)</td>
+                                    <td>2 vestidos</td>
+                                    <td><strong>$30,00</strong></td>
+                                    <td><span class="status-pill status-pill--ok">Pagado</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#V-1026</td>
+                                    <td>
+                                        <div class="client-cell">
+                                            <span class="client-cell__name">Valeria Mendoza</span>
+                                            <span class="client-cell__meta">Barquisimeto · Este</span>
+                                        </div>
+                                    </td>
+                                    <td>Al mayor ($11,50)</td>
+                                    <td>4 vestidos</td>
+                                    <td><strong>$46,00</strong></td>
+                                    <td><span class="status-pill status-pill--warn">Por entregar</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#V-1025</td>
+                                    <td>
+                                        <div class="client-cell">
+                                            <span class="client-cell__name">Daniela Suárez</span>
+                                            <span class="client-cell__meta">Valencia · Envío Zoom</span>
+                                        </div>
+                                    </td>
+                                    <td>Al detal ($15)</td>
+                                    <td>2 vestidos</td>
+                                    <td><strong>$30,00</strong></td>
+                                    <td><span class="status-pill status-pill--pending">Pendiente</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#V-1024</td>
+                                    <td>
+                                        <div class="client-cell">
+                                            <span class="client-cell__name">Paola Castillo</span>
+                                            <span class="client-cell__meta">Barquisimeto · Oeste</span>
+                                        </div>
+                                    </td>
+                                    <td>Al detal ($15)</td>
+                                    <td>1 vestido</td>
+                                    <td><strong>$15,00</strong></td>
+                                    <td><span class="status-pill status-pill--ok">Pagado</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 VISTA 4: NOTAS DE ENTREGA (SECCIÓN APARTE)
+                 ========================================================= -->
+            <section id="view-notas-entrega" class="seller-view" aria-labelledby="title-notas-entrega">
+                <header class="panel-header">
+                    <div>
+                        <span class="panel-kicker">Comprobantes y despachos</span>
+                        <h1 id="title-notas-entrega" class="panel-title">Notas de entrega</h1>
+                        <p class="panel-subtitle">Consulta los comprobantes emitidos y su pedido vinculado.</p>
+                    </div>
+                </header>
+
+                <div class="seller-card">
+                    <div class="seller-card__head">
+                        <div>
+                            <h2 class="seller-card__title">Notas de entrega emitidas</h2>
+                            <p class="seller-card__subtitle">Acceso rápido a cada comprobante generado en tienda.</p>
+                        </div>
+                        <span class="seller-card__meta">4 notas emitidas</span>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="seller-table">
+                            <thead>
+                                <tr>
+                                    <th>N° de nota</th>
+                                    <th>Pedido vinculado</th>
+                                    <th>Cliente</th>
+                                    <th>Total</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>NE-0089</td>
+                                    <td><span class="order-ref">#V-1028</span></td>
+                                    <td>
+                                        <div class="client-cell">
+                                            <span class="client-cell__name">María Pérez</span>
+                                            <span class="client-cell__meta">Barquisimeto · Centro</span>
+                                        </div>
+                                    </td>
+                                    <td><strong>$69,00</strong></td>
+                                    <td><button type="button" class="btn-note">Ver Nota</button></td>
+                                </tr>
+                                <tr>
+                                    <td>NE-0088</td>
+                                    <td><span class="order-ref">#V-1027</span></td>
+                                    <td>
+                                        <div class="client-cell">
+                                            <span class="client-cell__name">Camila Rojas</span>
+                                            <span class="client-cell__meta">Cabudare · Retiro en tienda</span>
+                                        </div>
+                                    </td>
+                                    <td><strong>$30,00</strong></td>
+                                    <td><button type="button" class="btn-note">Ver Nota</button></td>
+                                </tr>
+                                <tr>
+                                    <td>NE-0087</td>
+                                    <td><span class="order-ref">#V-1026</span></td>
+                                    <td>
+                                        <div class="client-cell">
+                                            <span class="client-cell__name">Valeria Mendoza</span>
+                                            <span class="client-cell__meta">Barquisimeto · Este</span>
+                                        </div>
+                                    </td>
+                                    <td><strong>$46,00</strong></td>
+                                    <td><button type="button" class="btn-note">Ver Nota</button></td>
+                                </tr>
+                                <tr>
+                                    <td>NE-0086</td>
+                                    <td><span class="order-ref">#V-1024</span></td>
+                                    <td>
+                                        <div class="client-cell">
+                                            <span class="client-cell__name">Paola Castillo</span>
+                                            <span class="client-cell__meta">Barquisimeto · Oeste</span>
+                                        </div>
+                                    </td>
+                                    <td><strong>$15,00</strong></td>
+                                    <td><button type="button" class="btn-note">Ver Nota</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="vendedora.js"></script>
+</body>
+
+</html>
