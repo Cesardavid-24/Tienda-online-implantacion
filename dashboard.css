@@ -214,7 +214,9 @@ button {
 .header__actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
+  margin-left: auto;
   flex-shrink: 0;
 }
 
@@ -238,55 +240,6 @@ button {
   transform: translateY(-1px);
 }
 
-/* =========================================================
-   HERO / ENCABEZADO DEL DASHBOARD
-   ========================================================= */
-.hero {
-  padding: 48px 0 36px;
-}
-
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
-  gap: 28px;
-  align-items: center;
-}
-
-.badge {
-  display: inline-block;
-  background-color: var(--blanco);
-  color: var(--vino-bodyloveu);
-  border: 1px solid var(--borde-suave);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 14px;
-}
-
-.hero__title {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.04;
-  color: var(--ciruela);
-  margin-bottom: 14px;
-}
-
-.hero__text {
-  font-size: 1.05rem;
-  color: var(--ciruela);
-  max-width: 56ch;
-  margin-bottom: 24px;
-}
-
-.hero__cta-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -300,75 +253,11 @@ button {
   transform: translateY(-2px);
 }
 
-.btn--primary {
-  background-color: var(--rosa-bodyloveu);
-  color: var(--blanco);
-  padding: 13px 24px;
-  font-size: 0.96rem;
-  box-shadow: 0 8px 20px rgba(252, 76, 148, 0.28);
-}
-
-.btn--primary:hover {
-  background-color: var(--fucsia-profundo);
-}
-
-.btn--secondary {
-  background-color: var(--blanco);
-  color: var(--vino-bodyloveu);
-  border: 1.5px solid var(--vino-bodyloveu);
-  padding: 12px 22px;
-  font-size: 0.96rem;
-}
-
-/* Panel KPI del dashboard */
-.kpi-panel {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.kpi-card {
-  background-color: var(--blanco);
-  border: 1px solid var(--borde-suave);
-  border-radius: var(--radius-md);
-  padding: 18px 20px;
-  box-shadow: var(--shadow-soft);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.kpi-card--wide {
-  grid-column: 1 / -1;
-}
-
-.kpi-card__label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--vino-bodyloveu);
-}
-
-.kpi-card__value {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--ciruela);
-  line-height: 1.15;
-}
-
-.kpi-card__meta {
-  font-size: 0.85rem;
-  color: var(--ciruela);
-  opacity: 0.85;
-}
-
 /* =========================================================
    CATÁLOGO Y FILTROS
    ========================================================= */
 .catalog-section {
-  padding: 36px 0 56px;
+  padding: 32px 0 56px;
 }
 
 .catalog-section .container {
@@ -377,20 +266,9 @@ button {
 
 .section-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.section-kicker {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--vino-bodyloveu);
-  margin-bottom: 4px;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 16px;
 }
 
 .section-title {
@@ -504,58 +382,46 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-end;
+  gap: 12px;
   margin-bottom: 28px;
 }
 
-.filter-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.filter-label {
-  font-size: 0.86rem;
-  font-weight: 700;
+.purchase-mode-label {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
   color: var(--vino-bodyloveu);
-  margin-right: 4px;
 }
 
-.chip,
-.swatch-filter {
-  padding: 7px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 0.84rem;
-  font-weight: 700;
+.price-switch {
+  display: inline-flex;
+  align-items: center;
+   gap: 8px;
   background-color: var(--blanco);
-  color: var(--ciruela);
+  padding: 4px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--borde-suave);
 }
 
-.chip--active,
-.swatch-filter--active {
-  background-color: var(--vino-bodyloveu);
-  color: var(--blanco);
-  border-color: var(--vino-bodyloveu);
+.price-pill {
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  background-color: var(--blanco);
+  color: var(--ciruela);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.swatch-dot {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-color: var(--swatch);
-  border: 2px solid var(--blanco);
-  box-shadow: 0 0 0 1px rgba(59, 26, 42, 0.25);
+.price-pill--active {
+   background-color: var(--vino-bodyloveu);
+   color: var(--blanco);
 }
 
-.swatch-dot--light {
-  box-shadow: 0 0 0 1px rgba(59, 26, 42, 0.45);
-}
 
 /* =========================================================
-   GRILLA DE VESTIDOS (SIN CARRUSELES)
+   Productos
    ========================================================= */
 .products-grid {
   display: grid;
