@@ -230,63 +230,324 @@
             <section id="panel-inventario" class="admin-panel" aria-labelledby="title-inventario">
                 <div class="panel-header">
                     <div>
-                        <span class="panel-kicker">Stock de fábrica</span>
+                        <span class="panel-kicker">Stock de fábrica · Talla Única</span>
                         <h1 id="title-inventario" class="panel-title">Inventario</h1>
-                        <p class="panel-subtitle">Disponibilidad actual de referencias del catálogo.</p>
+                        <p class="panel-subtitle">Disponibilidad actual de referencias, colores y movimientos de stock.</p>
                     </div>
-                    <button type="button" class="btn-admin">+ Nuevo modelo</button>
+                    <button type="button" class="btn-admin" data-open-drawer="inventoryMovementDrawer">+ Registrar movimiento</button>
+                </div>
+
+                <div class="kpi-grid">
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Referencias</span>
+                        <strong class="kpi-card__value">8</strong>
+                        <span class="kpi-card__meta">Modelos activos en catálogo</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Unidades totales</span>
+                        <strong class="kpi-card__value">120</strong>
+                        <span class="kpi-card__meta">Stock global · Talla Única</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Bajo stock (&le; 3)</span>
+                        <strong class="kpi-card__value">2</strong>
+                        <span class="kpi-card__meta">Requieren reposición pronta</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Agotadas</span>
+                        <strong class="kpi-card__value">1</strong>
+                        <span class="kpi-card__meta">Sin existencias disponibles</span>
+                    </article>
                 </div>
 
                 <div class="admin-card">
-                    <h2 class="admin-card__title">Existencias por referencia</h2>
+                    <div class="admin-card__head">
+                        <h2 class="admin-card__title">Existencias por referencia</h2>
+                        <span class="admin-card__meta">Todas las prendas se manejan en Talla Única</span>
+                    </div>
+
+                    <!-- Barra visual de búsqueda y filtros -->
+                    <div class="admin-toolbar" role="region" aria-label="Filtros de inventario">
+                        <div class="toolbar-search">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <input type="search" id="inventorySearchInput" class="toolbar-input"
+                                placeholder="Buscar vestido o referencia (ej. Ref. 001)..."
+                                aria-label="Buscar por vestido o referencia" />
+                        </div>
+
+                        <div class="toolbar-filters">
+                            <select id="inventoryStatusFilter" class="toolbar-select" aria-label="Filtrar por estado">
+                                <option value="">Estado: Todos</option>
+                                <option value="disponible">Disponible</option>
+                                <option value="bajo-stock">Bajo stock (&le; 3)</option>
+                                <option value="agotado">Agotado</option>
+                            </select>
+
+                            <select id="inventoryColorFilter" class="toolbar-select" aria-label="Filtrar por color">
+                                <option value="">Color: Todos</option>
+                                <option value="negro">Negro</option>
+                                <option value="vino">Vino</option>
+                                <option value="rojo">Rojo</option>
+                                <option value="blanco">Blanco</option>
+                                <option value="verde-oscuro">Verde oscuro</option>
+                                <option value="azul-rey">Azul rey</option>
+                                <option value="marron-oscuro">Marrón oscuro</option>
+                                <option value="nude">Nude</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <div class="table-wrap">
-                        <table class="admin-table">
+                        <table class="admin-table admin-table--wide">
                             <thead>
                                 <tr>
-                                    <th>Ref.</th>
-                                    <th>Modelo</th>
-                                    <th>Corte</th>
+                                    <th>Prenda</th>
+                                    <th>Colores</th>
+                                    <th>Talla</th>
+                                    <th>Stock actual</th>
                                     <th>Detal / Mayor</th>
-                                    <th>Stock</th>
                                     <th>Estado</th>
+                                    <th>Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Ref. 001</td>
-                                    <td>Vestido 001</td>
-                                    <td>Maxi · Nudo frontal</td>
+                                    <td>
+                                        <div class="table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.34 (1).jpeg" alt="Vestido 001" class="table-thumb" />
+                                            <div class="table-product__info">
+                                                <span class="table-product__name">Vestido 001</span>
+                                                <span class="table-subtext">Ref. 001 · Maxi nudo frontal</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="color-dots" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #0B0B0C;" title="Negro"></span>
+                                            <span class="color-dot" style="--dot-color: #5C0609;" title="Vino"></span>
+                                            <span class="color-dot" style="--dot-color: #B80F14;" title="Rojo"></span>
+                                            <span class="color-dot" style="--dot-color: #FFFFFF;" title="Blanco"></span>
+                                            <span class="color-dot" style="--dot-color: #B5836B;" title="Nude"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>24 uds</strong></td>
                                     <td>$15 / $11,5</td>
-                                    <td>24 uds</td>
                                     <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-qty" aria-label="Restar stock Vestido 001" title="Restar unidad">&minus;</button>
+                                            <button type="button" class="btn-table-qty" aria-label="Sumar stock Vestido 001" title="Sumar unidad">+</button>
+                                            <button type="button" class="btn-table-action">Kardex</button>
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td>Ref. 002</td>
-                                    <td>Vestido 002</td>
-                                    <td>Asimétrico · Un hombro</td>
+                                    <td>
+                                        <div class="table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.34.jpeg" alt="Vestido 002" class="table-thumb" />
+                                            <div class="table-product__info">
+                                                <span class="table-product__name">Vestido 002</span>
+                                                <span class="table-subtext">Ref. 002 · Asimétrico un hombro</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="color-dots" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #0B0B0C;" title="Negro"></span>
+                                            <span class="color-dot" style="--dot-color: #0C3B24;" title="Verde oscuro"></span>
+                                            <span class="color-dot" style="--dot-color: #0D18A6;" title="Azul rey"></span>
+                                            <span class="color-dot" style="--dot-color: #33140E;" title="Marrón oscuro"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>18 uds</strong></td>
                                     <td>$15 / $11,5</td>
-                                    <td>18 uds</td>
                                     <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-qty" aria-label="Restar stock Vestido 002" title="Restar unidad">&minus;</button>
+                                            <button type="button" class="btn-table-qty" aria-label="Sumar stock Vestido 002" title="Sumar unidad">+</button>
+                                            <button type="button" class="btn-table-action">Kardex</button>
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td>Ref. 003</td>
-                                    <td>Vestido 003</td>
-                                    <td>Maxi · Escote en V</td>
+                                    <td>
+                                        <div class="table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.33 (2).jpeg" alt="Vestido 003" class="table-thumb" />
+                                            <div class="table-product__info">
+                                                <span class="table-product__name">Vestido 003</span>
+                                                <span class="table-subtext">Ref. 003 · Maxi escote en V</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="color-dots" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #5C0609;" title="Vino"></span>
+                                            <span class="color-dot" style="--dot-color: #B80F14;" title="Rojo"></span>
+                                            <span class="color-dot" style="--dot-color: #0B0B0C;" title="Negro"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>3 uds</strong></td>
                                     <td>$15 / $11,5</td>
-                                    <td>6 uds</td>
-                                    <td><span class="status-pill status-pill--warn">Stock bajo</span></td>
+                                    <td><span class="status-pill status-pill--warn">Bajo stock</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-qty" aria-label="Restar stock Vestido 003" title="Restar unidad">&minus;</button>
+                                            <button type="button" class="btn-table-qty" aria-label="Sumar stock Vestido 003" title="Sumar unidad">+</button>
+                                            <button type="button" class="btn-table-action">Kardex</button>
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td>Ref. 004</td>
-                                    <td>Vestido 004</td>
-                                    <td>Midi · Manga larga</td>
+                                    <td>
+                                        <div class="table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.33 (1).jpeg" alt="Vestido 004" class="table-thumb" />
+                                            <div class="table-product__info">
+                                                <span class="table-product__name">Vestido 004</span>
+                                                <span class="table-subtext">Ref. 004 · Midi manga larga</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="color-dots" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #0B0B0C;" title="Negro"></span>
+                                            <span class="color-dot" style="--dot-color: #FFFFFF;" title="Blanco"></span>
+                                            <span class="color-dot" style="--dot-color: #33140E;" title="Marrón oscuro"></span>
+                                            <span class="color-dot" style="--dot-color: #B5836B;" title="Nude"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>2 uds</strong></td>
                                     <td>$15 / $11,5</td>
-                                    <td>15 uds</td>
-                                    <td><span class="status-pill status-pill--ok">Disponible</span></td>
+                                    <td><span class="status-pill status-pill--warn">Bajo stock</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-qty" aria-label="Restar stock Vestido 004" title="Restar unidad">&minus;</button>
+                                            <button type="button" class="btn-table-qty" aria-label="Sumar stock Vestido 004" title="Sumar unidad">+</button>
+                                            <button type="button" class="btn-table-action">Kardex</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="table-product">
+                                            <img src="pictures/WhatsApp Image 2026-12-09 at 14.01.33.jpeg" alt="Vestido 005" class="table-thumb" />
+                                            <div class="table-product__info">
+                                                <span class="table-product__name">Vestido 005</span>
+                                                <span class="table-subtext">Ref. 005 · Sirena tirantes finos</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="color-dots" aria-label="Colores disponibles">
+                                            <span class="color-dot" style="--dot-color: #5C0609;" title="Vino"></span>
+                                            <span class="color-dot" style="--dot-color: #0C3B24;" title="Verde oscuro"></span>
+                                            <span class="color-dot" style="--dot-color: #0D18A6;" title="Azul rey"></span>
+                                        </div>
+                                    </td>
+                                    <td><span class="size-tag">Talla Única</span></td>
+                                    <td><strong>0 uds</strong></td>
+                                    <td>$15 / $11,5</td>
+                                    <td><span class="status-pill status-pill--danger">Agotado</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-qty" aria-label="Restar stock Vestido 005" title="Restar unidad">&minus;</button>
+                                            <button type="button" class="btn-table-qty" aria-label="Sumar stock Vestido 005" title="Sumar unidad">+</button>
+                                            <button type="button" class="btn-table-action">Kardex</button>
+                                        </div>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
+                </div>
+
+                <!-- Panel lateral oculto por defecto para registrar entradas / salidas -->
+                <div class="admin-drawer-overlay" id="inventoryMovementDrawer" data-open="false" aria-hidden="true">
+                    <aside class="admin-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerMovementTitle">
+                        <div class="admin-drawer__header">
+                            <div>
+                                <span class="admin-drawer__kicker">Kardex de inventario</span>
+                                <h2 id="drawerMovementTitle" class="admin-drawer__title">Registrar movimiento</h2>
+                            </div>
+                            <button type="button" class="admin-drawer__close" aria-label="Cerrar panel">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <form class="admin-drawer__body admin-form" action="#" method="post">
+                            <div class="form-group">
+                                <label for="mov-product" class="form-label">Referencia / Vestido</label>
+                                <select id="mov-product" name="product" class="form-input">
+                                    <option value="ref-001">Ref. 001 · Vestido 001</option>
+                                    <option value="ref-002">Ref. 002 · Vestido 002</option>
+                                    <option value="ref-003">Ref. 003 · Vestido 003</option>
+                                    <option value="ref-004">Ref. 004 · Vestido 004</option>
+                                    <option value="ref-005">Ref. 005 · Vestido 005</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mov-color" class="form-label">Color</label>
+                                    <select id="mov-color" name="color" class="form-input">
+                                        <option value="negro">Negro</option>
+                                        <option value="vino">Vino</option>
+                                        <option value="rojo">Rojo</option>
+                                        <option value="blanco">Blanco</option>
+                                        <option value="verde-oscuro">Verde oscuro</option>
+                                        <option value="azul-rey">Azul rey</option>
+                                        <option value="marron-oscuro">Marrón oscuro</option>
+                                        <option value="nude">Nude</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mov-size" class="form-label">Talla</label>
+                                    <input type="text" id="mov-size" name="size" class="form-input" value="Talla Única"
+                                        readonly />
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mov-type" class="form-label">Tipo de movimiento</label>
+                                    <select id="mov-type" name="type" class="form-input">
+                                        <option value="INGRESO">Entrada (Ingreso de fábrica)</option>
+                                        <option value="SALIDA_VENTA">Salida por venta</option>
+                                        <option value="DEVOLUCION_DEFECTO_FABRICA">Devolución por defecto</option>
+                                        <option value="AJUSTE">Ajuste manual de stock</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mov-qty" class="form-label">Cantidad</label>
+                                    <input type="number" id="mov-qty" name="quantity" class="form-input" min="1"
+                                        value="1" required />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mov-note" class="form-label">Motivo / Observación</label>
+                                <textarea id="mov-note" name="note" class="form-input form-textarea" rows="3"
+                                    placeholder="Ej. Reposición de lote semanal desde taller..."></textarea>
+                            </div>
+
+                            <div class="admin-drawer__footer">
+                                <button type="button" class="btn-admin-secondary">Cancelar</button>
+                                <button type="submit" class="btn-admin">Guardar movimiento</button>
+                            </div>
+                        </form>
+                    </aside>
                 </div>
             </section>
 
@@ -296,49 +557,278 @@
                     <div>
                         <span class="panel-kicker">Despachos y envíos</span>
                         <h1 id="title-notas" class="panel-title">Notas de entrega</h1>
-                        <p class="panel-subtitle">Seguimiento de comprobantes y despachos emitidos.</p>
+                        <p class="panel-subtitle">Seguimiento de comprobantes emitidos, pedidos vinculados y despachos.</p>
                     </div>
                     <button type="button" class="btn-admin">+ Nueva nota de entrega</button>
                 </div>
 
+                <div class="kpi-grid kpi-grid--3">
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Notas emitidas</span>
+                        <strong class="kpi-card__value">28</strong>
+                        <span class="kpi-card__meta">Comprobantes registrados este mes</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Pendientes de despacho</span>
+                        <strong class="kpi-card__value">5</strong>
+                        <span class="kpi-card__meta">En preparación o en ruta</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-card__label">Entregadas</span>
+                        <strong class="kpi-card__value">23</strong>
+                        <span class="kpi-card__meta">Confirmadas con la clienta</span>
+                    </article>
+                </div>
+
                 <div class="admin-card">
-                    <h2 class="admin-card__title">Notas recientes</h2>
+                    <div class="admin-card__head">
+                        <h2 class="admin-card__title">Notas recientes</h2>
+                        <span class="admin-card__meta">Tasa referencial BCV aplicada por comprobante</span>
+                    </div>
+
+                    <!-- Barra de búsqueda y filtro por estado -->
+                    <div class="admin-toolbar" role="region" aria-label="Filtros de notas de entrega">
+                        <div class="toolbar-search">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <input type="search" id="notesSearchInput" class="toolbar-input"
+                                placeholder="Buscar por N° de nota, pedido (#V-...) o cliente..."
+                                aria-label="Buscar nota de entrega" />
+                        </div>
+
+                        <div class="toolbar-filters">
+                            <select id="notesStatusFilter" class="toolbar-select" aria-label="Filtrar notas por estado">
+                                <option value="">Estado: Todos</option>
+                                <option value="pendiente">Pendiente de despacho</option>
+                                <option value="en-ruta">En ruta</option>
+                                <option value="entregada">Entregada</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <div class="table-wrap">
-                        <table class="admin-table">
+                        <table class="admin-table admin-table--wide">
                             <thead>
                                 <tr>
                                     <th>N° Nota</th>
+                                    <th>Pedido</th>
                                     <th>Cliente</th>
-                                    <th>Fecha</th>
-                                    <th>Destino</th>
+                                    <th>Modalidad</th>
+                                    <th>Total USD / Ref. Bs.</th>
                                     <th>Estado</th>
+                                    <th>Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td>NE-0089</td>
-                                    <td>María Pérez</td>
-                                    <td>10/12/2026</td>
-                                    <td>Barquisimeto · Centro</td>
+                                    <td><span class="order-ref">#V-1024</span></td>
+                                    <td>
+                                        <div class="table-stack">
+                                            <span>María Pérez</span>
+                                            <span class="table-subtext">Barquisimeto · Centro</span>
+                                        </div>
+                                    </td>
+                                    <td>Al mayor ($11,5)</td>
+                                    <td>
+                                        <div class="price-cell">
+                                            <strong>$69,00</strong>
+                                            <span class="table-subtext">Ref. Bs. 3.450,00</span>
+                                        </div>
+                                    </td>
                                     <td><span class="status-pill status-pill--ok">Entregada</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-action">Ver comprobante</button>
+                                            <button type="button" class="btn-table-action btn-table-action--primary">Imprimir</button>
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>NE-0088</td>
-                                    <td>Valeria Mendoza</td>
-                                    <td>10/12/2026</td>
-                                    <td>Cabudare</td>
-                                    <td><span class="status-pill status-pill--warn">En ruta</span></td>
+                                    <td><span class="order-ref">#V-1022</span></td>
+                                    <td>
+                                        <div class="table-stack">
+                                            <span>Valeria Mendoza</span>
+                                            <span class="table-subtext">Cabudare · Envío local</span>
+                                        </div>
+                                    </td>
+                                    <td>Al mayor ($11,5)</td>
+                                    <td>
+                                        <div class="price-cell">
+                                            <strong>$46,00</strong>
+                                            <span class="table-subtext">Ref. Bs. 2.300,00</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="status-pill status-pill--warn">Pendiente</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-action">Ver comprobante</button>
+                                            <button type="button" class="btn-table-action btn-table-action--primary">Imprimir</button>
+                                        </div>
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>NE-0087</td>
-                                    <td>Camila Rojas</td>
-                                    <td>09/12/2026</td>
-                                    <td>Valencia · Envío Zoom</td>
+                                    <td><span class="order-ref">#V-1023</span></td>
+                                    <td>
+                                        <div class="table-stack">
+                                            <span>Camila Rojas</span>
+                                            <span class="table-subtext">Valencia · Envío Zoom</span>
+                                        </div>
+                                    </td>
+                                    <td>Al detal ($15)</td>
+                                    <td>
+                                        <div class="price-cell">
+                                            <strong>$30,00</strong>
+                                            <span class="table-subtext">Ref. Bs. 1.500,00</span>
+                                        </div>
+                                    </td>
                                     <td><span class="status-pill status-pill--ok">Entregada</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-action">Ver comprobante</button>
+                                            <button type="button" class="btn-table-action btn-table-action--primary">Imprimir</button>
+                                        </div>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
+                </div>
+
+                <!-- Estructura de comprobante imprimible -->
+                <div class="admin-card receipt-wrapper">
+                    <div class="admin-card__head">
+                        <h2 class="admin-card__title">Comprobante imprimible · Vista previa</h2>
+                        <button type="button" class="btn-table-action btn-table-action--primary">Imprimir comprobante</button>
+                    </div>
+
+                    <article class="delivery-receipt" id="printableDeliveryReceipt" aria-label="Comprobante de nota de entrega">
+                        <header class="receipt__header">
+                            <div class="receipt__brand">
+                                <div class="receipt__logo">
+                                    <span class="receipt__word">bodylove<span class="receipt__u">u</span><span
+                                            class="receipt__heart" aria-hidden="true">♥</span></span>
+                                    <span class="receipt__tag">TIENDA DE ROPA</span>
+                                </div>
+                                <p class="receipt__business-meta">
+                                    Barquisimeto, Edo. Lara · @bodyloveu_<br />
+                                    WhatsApp: 0412-0000000 · Ventas al detal y al mayor
+                                </p>
+                            </div>
+
+                            <div class="receipt__doc-info">
+                                <span class="receipt__doc-label">Nota de entrega</span>
+                                <strong class="receipt__doc-number">NE-0089</strong>
+                                <span class="receipt__doc-meta">Pedido vinculado: <strong>#V-1024</strong></span>
+                                <span class="receipt__doc-meta">Fecha de emisión: 10/12/2026</span>
+                            </div>
+                        </header>
+
+                        <div class="receipt__client-grid">
+                            <div>
+                                <span class="receipt__field-label">Cliente</span>
+                                <p class="receipt__field-value">María Pérez</p>
+                            </div>
+                            <div>
+                                <span class="receipt__field-label">Cédula / RIF</span>
+                                <p class="receipt__field-value">V-24.512.890</p>
+                            </div>
+                            <div>
+                                <span class="receipt__field-label">Teléfono WhatsApp</span>
+                                <p class="receipt__field-value">0414-5551234</p>
+                            </div>
+                            <div>
+                                <span class="receipt__field-label">Destino / Despacho</span>
+                                <p class="receipt__field-value">Barquisimeto · Centro</p>
+                            </div>
+                            <div>
+                                <span class="receipt__field-label">Modalidad</span>
+                                <p class="receipt__field-value">Al mayor ($11,50 c/u)</p>
+                            </div>
+                            <div>
+                                <span class="receipt__field-label">Tasa referencial</span>
+                                <p class="receipt__field-value">Bs. 50,00 / USD</p>
+                            </div>
+                        </div>
+
+                        <div class="table-wrap receipt__table-wrap">
+                            <table class="admin-table receipt__table">
+                                <thead>
+                                    <tr>
+                                        <th>Ref.</th>
+                                        <th>Prenda</th>
+                                        <th>Color</th>
+                                        <th>Talla</th>
+                                        <th>Cant.</th>
+                                        <th>P. Unit.</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Ref. 001</td>
+                                        <td>Vestido 001 · Maxi nudo frontal</td>
+                                        <td>Negro</td>
+                                        <td>Talla Única</td>
+                                        <td>2</td>
+                                        <td>$11,50</td>
+                                        <td>$23,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ref. 002</td>
+                                        <td>Vestido 002 · Asimétrico un hombro</td>
+                                        <td>Vino</td>
+                                        <td>Talla Única</td>
+                                        <td>2</td>
+                                        <td>$11,50</td>
+                                        <td>$23,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ref. 004</td>
+                                        <td>Vestido 004 · Midi manga larga</td>
+                                        <td>Nude</td>
+                                        <td>Talla Única</td>
+                                        <td>2</td>
+                                        <td>$11,50</td>
+                                        <td>$23,00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <footer class="receipt__footer">
+                            <div class="receipt__signatures">
+                                <div class="receipt__sign-box">
+                                    <span class="receipt__sign-line"></span>
+                                    <span class="receipt__sign-label">Entregado por · bodyloveu</span>
+                                </div>
+                                <div class="receipt__sign-box">
+                                    <span class="receipt__sign-line"></span>
+                                    <span class="receipt__sign-label">Recibido conforme · Cliente</span>
+                                </div>
+                            </div>
+
+                            <div class="receipt__totals">
+                                <div class="receipt__total-row">
+                                    <span>Prendas totales</span>
+                                    <strong>6 unidades</strong>
+                                </div>
+                                <div class="receipt__total-row receipt__total-row--main">
+                                    <span>Total USD</span>
+                                    <strong>$69,00</strong>
+                                </div>
+                                <div class="receipt__total-row receipt__total-row--bs">
+                                    <span>Referencia en Bs.</span>
+                                    <strong>Bs. 3.450,00</strong>
+                                </div>
+                            </div>
+                        </footer>
+                    </article>
                 </div>
             </section>
 
@@ -348,44 +838,40 @@
                     <div>
                         <span class="panel-kicker">Gestión de cuentas</span>
                         <h1 id="title-crear-usuario" class="panel-title">Crear usuario</h1>
-                        <p class="panel-subtitle">Registra un nuevo administrador o cliente en el sistema.</p>
+                        <p class="panel-subtitle">Registra nuevas cuentas del equipo interno y gestiona sus accesos.</p>
                     </div>
                 </div>
 
                 <div class="admin-card admin-form-card">
+                    <h2 class="admin-card__title">Nuevo usuario</h2>
                     <form id="adminCreateUserForm" class="admin-form" action="#" method="post">
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="admin-reg-name" class="form-label">Nombres</label>
-                                <input type="text" id="admin-reg-name" name="name" class="form-input"
-                                    placeholder="Ej. Albany Carolina" required />
+                                <label for="admin-reg-name" class="form-label">Nombre completo</label>
+                                <input type="text" id="admin-reg-name" name="fullname" class="form-input"
+                                    placeholder="Ej. Albany Carolina Hernández" required />
                             </div>
                             <div class="form-group">
-                                <label for="admin-reg-lastname" class="form-label">Apellidos</label>
-                                <input type="text" id="admin-reg-lastname" name="lastname" class="form-input"
-                                    placeholder="Ej. Hernández Arangu" required />
+                                <label for="admin-reg-email" class="form-label">Correo electrónico</label>
+                                <input type="email" id="admin-reg-email" name="email" class="form-input"
+                                    placeholder="ejemplo@bodyloveu.com" required />
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="admin-reg-phone" class="form-label">Teléfono</label>
-                                <input type="tel" id="admin-reg-phone" name="phone" class="form-input"
+                                <label for="admin-reg-phone" class="form-label">Teléfono WhatsApp</label>
+                                <input type="tel" id="admin-reg-phone" name="whatsapp" class="form-input"
                                     placeholder="Ej. 0412-1234567" required />
                             </div>
                             <div class="form-group">
                                 <label for="admin-reg-role" class="form-label">Rol</label>
                                 <select id="admin-reg-role" name="role" class="form-input">
-                                    <option value="2">Cliente</option>
-                                    <option value="1">Administrador</option>
+                                    <option value="administradora">Administradora</option>
+                                    <option value="vendedora">Vendedora</option>
+                                    <option value="operadora">Operadora</option>
                                 </select>
                             </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="admin-reg-email" class="form-label">Correo electrónico</label>
-                            <input type="email" id="admin-reg-email" name="email" class="form-input"
-                                placeholder="ejemplo@correo.com" required />
                         </div>
 
                         <div class="form-group">
@@ -400,6 +886,97 @@
                             <button type="submit" class="btn-admin">Crear usuario</button>
                         </div>
                     </form>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card__head">
+                        <h2 class="admin-card__title">Usuarios registrados</h2>
+                        <span class="admin-card__meta">4 cuentas configuradas</span>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Usuario</th>
+                                    <th>Teléfono WhatsApp</th>
+                                    <th>Rol</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="table-stack">
+                                            <span class="table-user__name">Albany Hernández</span>
+                                            <span class="table-subtext">albany@bodyloveu.com</span>
+                                        </div>
+                                    </td>
+                                    <td>0412-4501920</td>
+                                    <td><span class="role-badge">Administradora</span></td>
+                                    <td><span class="status-pill status-pill--ok">Activo</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-action">Editar</button>
+                                            <button type="button" class="btn-table-action btn-table-action--danger">Desactivar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="table-stack">
+                                            <span class="table-user__name">Astrid Rangel</span>
+                                            <span class="table-subtext">astrid@bodyloveu.com</span>
+                                        </div>
+                                    </td>
+                                    <td>0414-3129874</td>
+                                    <td><span class="role-badge">Vendedora</span></td>
+                                    <td><span class="status-pill status-pill--ok">Activo</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-action">Editar</button>
+                                            <button type="button" class="btn-table-action btn-table-action--danger">Desactivar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="table-stack">
+                                            <span class="table-user__name">Sofía Medina</span>
+                                            <span class="table-subtext">sofia@bodyloveu.com</span>
+                                        </div>
+                                    </td>
+                                    <td>0424-6182201</td>
+                                    <td><span class="role-badge">Operadora</span></td>
+                                    <td><span class="status-pill status-pill--ok">Activo</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-action">Editar</button>
+                                            <button type="button" class="btn-table-action btn-table-action--danger">Desactivar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="table-stack">
+                                            <span class="table-user__name">Lucía Torres</span>
+                                            <span class="table-subtext">lucia@bodyloveu.com</span>
+                                        </div>
+                                    </td>
+                                    <td>0416-9043312</td>
+                                    <td><span class="role-badge">Vendedora</span></td>
+                                    <td><span class="status-pill status-pill--muted">Inactivo</span></td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button type="button" class="btn-table-action">Editar</button>
+                                            <button type="button" class="btn-table-action btn-table-action--primary">Activar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
         </main>
