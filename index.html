@@ -82,21 +82,64 @@
     <section id="catalogo" class="catalog-section">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Catálogo</h2>
+          <div>
+            <span class="section-kicker">Colección bodyloveu</span>
+            <h2 class="section-title">Catálogo</h2>
+          </div>
+          <p class="section-subtitle">Precios en USD referenciados a la tasa oficial del BCV</p>
         </div>
 
-      <div class="purchase-mode-row" aria-label="Modalidad de compra">
-        <span class="purchase-mode-label">Quiero comprar</span>
-        <div class="price-switch" role="group" aria-label="Tipo de precio">
-          <button type="button" class="price-pill price-pill--active" data-mode="retail" aria-pressed="true">Detal
-            $15</button>
-          <button type="button" class="mode-switch" id="purchaseModeSwitch" role="switch" aria-checked="false"
-            aria-label="Cambiar entre venta al detal a la izquierda y venta al mayor a la derecha">
-            <span class="mode-switch__thumb" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="price-pill" data-mode="wholesale" aria-pressed="false">Mayor $11,5</button>
+        <!-- Barra fija visible en todo momento: Tasa BCV del día + Modalidad de compra -->
+        <div class="catalog-sticky-bar" aria-label="Tasa de cambio BCV y modalidad de compra">
+          <div class="bcv-rate" id="bcvRateWidget" data-state="loading" role="status" aria-live="polite">
+            <div class="bcv-rate__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="22" x2="21" y2="22"></line>
+                <line x1="6" y1="18" x2="6" y2="11"></line>
+                <line x1="10" y1="18" x2="10" y2="11"></line>
+                <line x1="14" y1="18" x2="14" y2="11"></line>
+                <line x1="18" y1="18" x2="18" y2="11"></line>
+                <polygon points="12 2 20 7 4 7"></polygon>
+              </svg>
+            </div>
+
+            <div class="bcv-rate__content">
+              <div class="bcv-rate__top">
+                <span class="bcv-rate__dot" aria-hidden="true"></span>
+                <span class="bcv-rate__label">Tasa BCV del día</span>
+                <span class="bcv-rate__date" id="bcvRateDate">Consultando API...</span>
+              </div>
+              <div class="bcv-rate__bottom">
+                <strong class="bcv-rate__value" id="bcvRateValue">Bs. --,--</strong>
+                <span class="bcv-rate__equiv" id="bcvRateEquiv">por $1 USD</span>
+              </div>
+            </div>
+
+            <button type="button" id="bcvRefreshBtn" class="bcv-rate__refresh"
+              aria-label="Actualizar tasa de cambio BCV" title="Actualizar tasa BCV">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="purchase-mode-row" aria-label="Modalidad de compra">
+            <span class="purchase-mode-label">Quiero comprar</span>
+            <div class="price-switch" role="group" aria-label="Tipo de precio">
+              <button type="button" class="price-pill price-pill--active" data-mode="retail" aria-pressed="true">Detal
+                $15</button>
+              <button type="button" class="mode-switch" id="purchaseModeSwitch" role="switch" aria-checked="false"
+                aria-label="Cambiar entre venta al detal a la izquierda y venta al mayor a la derecha">
+                <span class="mode-switch__thumb" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="price-pill" data-mode="wholesale" aria-pressed="false">Mayor $11,5</button>
+            </div>
+          </div>
         </div>
-      </div>
 
       <!-- Grilla de productos (sin carruseles: 1 foto principal fija por ficha) -->
       <div class="products-grid">

@@ -1,0 +1,538 @@
+/* =========================================================
+   BODYLOVEU — ESTILOS DEL PANEL ADMINISTRADOR
+   (Se complementa con base.css)
+   ========================================================= */
+
+body {
+  background-color: var(--superficie-tarjeta);
+}
+
+/* Ajuste del header para pantallas del panel */
+.site-header .container {
+  width: min(1360px, 94%);
+}
+
+.icon-btn:hover {
+  border-color: var(--rosa-bodyloveu);
+  color: var(--blanco);
+  transform: translateY(-1px);
+}
+
+/* Botón hamburguesa para abrir el sidebar en móvil/tablet */
+.sidebar-toggle-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--rosa-petalo);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 223, 236, 0.22);
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-toggle-btn:hover {
+  background-color: var(--rosa-bodyloveu);
+  border-color: var(--rosa-bodyloveu);
+  color: var(--blanco);
+}
+
+/* Fondo oscuro para sidebar móvil */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  background-color: rgba(59, 26, 42, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay--visible {
+  display: block;
+}
+
+/* =========================================================
+   LAYOUT PRINCIPAL (SIDEBAR + ÁREA DE GESTIÓN)
+   ========================================================= */
+.admin-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: calc(100vh - 76px);
+}
+
+/* Barra lateral izquierda */
+.admin-sidebar {
+  position: sticky;
+  top: 76px;
+  height: calc(100vh - 76px);
+  background-color: var(--blanco);
+  border-right: 1px solid var(--borde-suave);
+  padding: 24px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.sidebar-section-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(59, 26, 42, 0.55);
+  padding: 0 12px;
+  margin-bottom: 10px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ciruela);
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
+  color: var(--vino-bodyloveu);
+  transition: color 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background-color: var(--superficie-media);
+  color: var(--vino-bodyloveu);
+}
+
+.sidebar-link--active {
+  background: linear-gradient(135deg, var(--rosa-bodyloveu), var(--fucsia-profundo));
+  color: var(--blanco);
+  box-shadow: 0 6px 16px rgba(215, 30, 106, 0.25);
+}
+
+.sidebar-link--active svg {
+  color: var(--blanco);
+}
+
+.sidebar-link--active:hover {
+  background: linear-gradient(135deg, var(--rosa-bodyloveu), var(--fucsia-profundo));
+  color: var(--blanco);
+}
+
+.sidebar-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--borde-suave);
+}
+
+.sidebar-link--subtle {
+  color: rgba(59, 26, 42, 0.78);
+  font-size: 0.88rem;
+}
+
+.sidebar-link--subtle:hover {
+  color: var(--vino-bodyloveu);
+}
+
+/* =========================================================
+   ÁREA PRINCIPAL Y PANELES
+   ========================================================= */
+.admin-main {
+  padding: 32px clamp(20px, 3vw, 40px) 48px;
+  background: radial-gradient(circle at top right, var(--superficie-media), var(--superficie-tarjeta) 52%);
+  min-width: 0;
+}
+
+.admin-panel {
+  display: none;
+  max-width: 1120px;
+  margin-inline: auto;
+  animation: panelFadeIn 0.22s ease;
+}
+
+.admin-panel--active {
+  display: block;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.panel-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--fucsia-profundo);
+  background-color: var(--superficie-media);
+  border: 1px solid var(--borde-suave);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 8px;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ciruela);
+  line-height: 1.1;
+}
+
+.panel-subtitle {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: rgba(59, 26, 42, 0.72);
+  margin-top: 4px;
+}
+
+/* Botón principal de acciones del administrador */
+.btn-admin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--rosa-bodyloveu);
+  color: var(--blanco);
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(252, 76, 148, 0.26);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-admin:hover {
+  background-color: var(--fucsia-profundo);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.btn-admin:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   TARJETAS KPI
+   ========================================================= */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--rosa-bodyloveu);
+}
+
+.kpi-card__label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vino-bodyloveu);
+}
+
+.kpi-card__value {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--ciruela);
+  line-height: 1.1;
+}
+
+.kpi-card__meta {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(59, 26, 42, 0.68);
+}
+
+/* =========================================================
+   TARJETAS CONTENEDORAS Y TABLAS
+   ========================================================= */
+.admin-card {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.admin-card__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ciruela);
+  margin-bottom: 16px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--borde-suave);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+  font-size: 0.9rem;
+}
+
+.admin-table thead {
+  background-color: var(--superficie-media);
+}
+
+.admin-table th {
+  text-align: left;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vino-bodyloveu);
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--borde-suave);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 13px 16px;
+  font-weight: 600;
+  color: var(--ciruela);
+  border-bottom: 1px solid rgba(243, 196, 216, 0.55);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.admin-table tbody tr:hover {
+  background-color: var(--superficie-tarjeta);
+}
+
+/* Etiquetas de estado */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pill--ok {
+  background-color: #e6f6ec;
+  color: #166534;
+  border: 1px solid #b7e4c7;
+}
+
+.status-pill--warn {
+  background-color: #fff3db;
+  color: #9a5b00;
+  border: 1px solid #f7d794;
+}
+
+/* =========================================================
+   FORMULARIO: CREAR USUARIO
+   ========================================================= */
+.admin-form-card {
+  max-width: 720px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ciruela);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ciruela);
+  background-color: var(--superficie-tarjeta);
+  border: 1.5px solid var(--borde-suave);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: rgba(59, 26, 42, 0.45);
+  font-weight: 500;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--rosa-bodyloveu);
+  background-color: var(--blanco);
+  box-shadow: 0 0 0 3.5px rgba(252, 76, 148, 0.16);
+}
+
+.form-feedback {
+  display: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--vino-bodyloveu);
+  background-color: var(--superficie-media);
+  border: 1px solid var(--borde-suave);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1100px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .sidebar-toggle-btn {
+    display: inline-flex;
+  }
+
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    z-index: 950;
+    width: 270px;
+    max-width: 82vw;
+    height: calc(100vh - 76px);
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-hover);
+    transition: transform 0.26s ease;
+  }
+
+  .admin-sidebar--open {
+    transform: translateX(0);
+  }
+
+  .header__search {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 720px) {
+  .header__inner {
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 12px;
+  }
+
+  .header__brand-group {
+    gap: 12px;
+  }
+
+  .nav-link--catalog {
+    display: none;
+  }
+
+  .header__search {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .admin-main {
+    padding: 22px 16px 36px;
+  }
+
+  .admin-card {
+    padding: 18px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-header {
+    align-items: flex-start;
+  }
+}
