@@ -23,7 +23,6 @@
               aria-hidden="true">♥</span></span>
           <span class="brand-logo__tag">TIENDA DE ROPA</span>
         </a>
-        <a href="#catalogo" class="nav-link nav-link--catalog">Catálogo</a>
       </div>
 
       <form class="header__search" role="search" aria-label="Buscar vestidos">
@@ -39,33 +38,36 @@
       </form>
 
       <div class="header__actions" aria-label="Acciones de usuario y tienda">
-        <a href="carrito.html" class="icon-btn" aria-label="Carrito de compras" title="Carrito">
+        <a href="carrito.html" class="icon-btn icon-btn--labeled" aria-label="Carrito de compras" title="Carrito">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="9" cy="21" r="1"></circle>
             <circle cx="20" cy="21" r="1"></circle>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
+          <span class="icon-btn__label">Carrito</span>
         </a>
 
-        <button type="button" class="icon-btn" aria-label="Favoritos" title="Favoritos">
+        <button type="button" class="icon-btn icon-btn--labeled" aria-label="Favoritos" title="Favoritos">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path
               d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
             </path>
           </svg>
+          <span class="icon-btn__label">Favoritos</span>
         </button>
 
-        <a href="login.html" id="loginIconLink" class="icon-btn" aria-label="Iniciar sesión" title="Iniciar sesión">
+        <a href="login.html" id="loginIconLink" class="icon-btn icon-btn--labeled" aria-label="Iniciar sesión" title="Iniciar sesión">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 21a8 8 0 0 0-16 0"></path>
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
+          <span class="icon-btn__label">Login</span>
         </a>
 
-        <button type="button" id="logoutBtn" class="icon-btn" aria-label="Cerrar sesión" title="Cerrar sesión"
+        <button type="button" id="logoutBtn" class="icon-btn icon-btn--labeled" aria-label="Cerrar sesión" title="Cerrar sesión"
           style="display: none;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -73,6 +75,7 @@
             <polyline points="16 17 21 12 16 7"></polyline>
             <line x1="21" y1="12" x2="9" y2="12"></line>
           </svg>
+          <span class="icon-btn__label">Cerrar sesión</span>
         </button>
       </div>
   </header>
@@ -141,10 +144,54 @@
           </div>
         </div>
 
+      <!-- Contenedor principal del catálogo: Filtros a un lado + Grilla de productos -->
+      <div class="catalog-layout">
+        <aside class="catalog-filters" aria-label="Filtros del catálogo">
+          <div class="catalog-filters__header">
+            <h3 class="catalog-filters__title">Filtros</h3>
+            <span class="catalog-filters__count" id="catalogFilterCount">8 prendas</span>
+          </div>
+
+          <div class="catalog-filters__controls">
+            <div class="catalog-filter-group">
+              <label for="categoryFilter" class="catalog-filter-label">Categorías</label>
+              <select id="categoryFilter" class="catalog-filter-select" aria-label="Filtrar por categoría">
+                <option value="all">Todas las categorías</option>
+                <option value="maxi">Maxi</option>
+                <option value="midi">Midi</option>
+                <option value="sirena">Sirena</option>
+                <option value="asimetrico">Asimétrico</option>
+              </select>
+            </div>
+
+            <div class="catalog-filter-group">
+              <label for="colorFilter" class="catalog-filter-label">Colores</label>
+              <select id="colorFilter" class="catalog-filter-select" aria-label="Filtrar por color">
+                <option value="all">Todos los colores</option>
+                <option value="negro">Negro</option>
+                <option value="vino">Vino / Burgundy</option>
+                <option value="rojo">Rojo</option>
+                <option value="blanco">Blanco</option>
+                <option value="verde">Verde oscuro</option>
+                <option value="azul">Azul rey</option>
+                <option value="marron">Marrón oscuro</option>
+                <option value="nude">Nude / Beige</option>
+                <option value="amarillo">Amarillo</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" id="clearCatalogFilters" class="catalog-filter-clear" hidden>
+            Limpiar filtros
+          </button>
+        </aside>
+
+        <div class="catalog-products-wrap">
       <!-- Grilla de productos (sin carruseles: 1 foto principal fija por ficha) -->
       <div class="products-grid">
         <!-- Vestido 001 -->
-        <article class="product-card" data-product-id="vestido-001" data-ref="Ref. 001" data-price-retail="15"
+        <article class="product-card" data-product-id="vestido-001" data-ref="Ref. 001" data-category="maxi"
+          data-colors="amarillo,negro,vino,rojo,blanco,nude" data-price-retail="15"
           data-price-wholesale="11.5" data-stock="24">
           <div class="product-card__media">
             <span class="product-badge">Ref. 001</span>
@@ -181,7 +228,8 @@
         </article>
 
         <!-- Vestido 002 -->
-        <article class="product-card" data-product-id="vestido-002" data-ref="Ref. 002" data-price-retail="15"
+        <article class="product-card" data-product-id="vestido-002" data-ref="Ref. 002" data-category="asimetrico"
+          data-colors="negro,verde,azul,marron" data-price-retail="15"
           data-price-wholesale="11.5" data-stock="18">
           <div class="product-card__media">
             <span class="product-badge">Ref. 002</span>
@@ -219,7 +267,8 @@
         </article>
 
         <!-- Vestido 003 -->
-        <article class="product-card" data-product-id="vestido-003" data-ref="Ref. 003" data-price-retail="15"
+        <article class="product-card" data-product-id="vestido-003" data-ref="Ref. 003" data-category="maxi"
+          data-colors="negro,vino,rojo" data-price-retail="15"
           data-price-wholesale="11.5" data-stock="6">
           <div class="product-card__media">
             <span class="product-badge">Ref. 003</span>
@@ -257,7 +306,8 @@
         </article>
 
         <!-- Vestido 004 -->
-        <article class="product-card" data-product-id="vestido-004" data-ref="Ref. 004" data-price-retail="15"
+        <article class="product-card" data-product-id="vestido-004" data-ref="Ref. 004" data-category="midi"
+          data-colors="blanco,negro,marron,nude" data-price-retail="15"
           data-price-wholesale="11.5" data-stock="15">
           <div class="product-card__media">
             <span class="product-badge">Ref. 004</span>
@@ -295,7 +345,8 @@
         </article>
 
         <!-- Vestido 005 -->
-        <article class="product-card" data-product-id="vestido-005" data-ref="Ref. 005" data-price-retail="15"
+        <article class="product-card" data-product-id="vestido-005" data-ref="Ref. 005" data-category="sirena"
+          data-colors="blanco,vino,verde,azul" data-price-retail="15"
           data-price-wholesale="11.5" data-stock="12">
           <div class="product-card__media">
             <span class="product-badge">Ref. 005</span>
@@ -333,7 +384,8 @@
         </article>
 
         <!-- Vestido 006 -->
-        <article class="product-card" data-product-id="vestido-006" data-ref="Ref. 006" data-price-retail="15"
+        <article class="product-card" data-product-id="vestido-006" data-ref="Ref. 006" data-category="maxi"
+          data-colors="vino,negro,rojo,nude" data-price-retail="15"
           data-price-wholesale="11.5" data-stock="20">
           <div class="product-card__media">
             <span class="product-badge">Ref. 006</span>
@@ -371,7 +423,8 @@
         </article>
 
         <!-- Vestido 007 -->
-        <article class="product-card" data-product-id="vestido-007" data-ref="Ref. 007" data-price-retail="15"
+        <article class="product-card" data-product-id="vestido-007" data-ref="Ref. 007" data-category="sirena"
+          data-colors="negro,vino,azul,verde" data-price-retail="15"
           data-price-wholesale="11.5" data-stock="9">
           <div class="product-card__media">
             <span class="product-badge">Ref. 007</span>
@@ -409,7 +462,8 @@
         </article>
 
         <!-- Vestido 008 -->
-        <article class="product-card" data-product-id="vestido-008" data-ref="Ref. 008" data-price-retail="15"
+        <article class="product-card" data-product-id="vestido-008" data-ref="Ref. 008" data-category="midi"
+          data-colors="nude,blanco,negro,marron" data-price-retail="15"
           data-price-wholesale="11.5" data-stock="16">
           <div class="product-card__media">
             <span class="product-badge">Ref. 008</span>
@@ -445,6 +499,14 @@
             </div>
           </div>
         </article>
+      </div>
+
+      <div class="catalog-empty-state" id="catalogEmptyState" hidden>
+        <p class="catalog-empty-state__title">No encontramos vestidos con esos filtros</p>
+        <p class="catalog-empty-state__text">Prueba combinando otra categoría o color para ver más modelos disponibles.</p>
+        <button type="button" id="catalogEmptyResetBtn" class="btn btn--primary">Ver todo el catálogo</button>
+      </div>
+        </div>
       </div>
       </div>
     </section>
