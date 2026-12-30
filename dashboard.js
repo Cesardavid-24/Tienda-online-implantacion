@@ -34,6 +34,14 @@
   const bcvEquivEl = document.getElementById('bcvRateEquiv');
   const bcvRefreshBtn = document.getElementById('bcvRefreshBtn');
 
+  // Referencias de filtros laterales del catálogo
+  const categoryFilterEl = document.getElementById('categoryFilter');
+  const colorFilterEl = document.getElementById('colorFilter');
+  const clearFiltersBtn = document.getElementById('clearCatalogFilters');
+  const filterCountEl = document.getElementById('catalogFilterCount');
+  const catalogEmptyStateEl = document.getElementById('catalogEmptyState');
+  const catalogEmptyResetBtn = document.getElementById('catalogEmptyResetBtn');
+
   // Referencias del modal de detalle del producto
   const modalOverlay = document.getElementById('productModalOverlay');
   const modalCloseBtn = document.getElementById('productModalClose');
@@ -751,9 +759,70 @@
     bcvRefreshBtn.addEventListener('click', fetchBcvRate);
   }
 
-  // Estado inicial: Detal activo, badge del carrito y consulta a la API de tasa BCV
+  // Filtrado de prendas por categoría y color
+  function applyCatalogFilters() {
+    const selectedCategory = categoryFilterEl ? categoryFilterEl.value : 'all';
+    const selectedColor = colorFilterEl ? colorFilterEl.value : 'all';
+    let visibleCount = 0;
+
+    productCards.forEach((card) => {
+      const cardCategory = (card.dataset.category || '').toLowerCase();
+      const cardColors = (card.dataset.colors || '')
+        .toLowerCase()
+        .split(',')
+        .map((c) => c.trim())
+        .filter(Boolean);
+
+      const matchesCategory = selectedCategory === 'all' || cardCategory === selectedCategory;
+      const matchesColor = selectedColor === 'all' || cardColors.includes(selectedColor);
+      const isVisible = matchesCategory && matchesColor;
+
+      card.hidden = !isVisible;
+      if (isVisible) {
+        visibleCount += 1;
+      }
+    });
+
+    if (filterCountEl) {
+      filterCountEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'prenda' : 'prendas'}`;
+    }
+
+    const hasActiveFilter = selectedCategory !== 'all' || selectedColor !== 'all';
+    if (clearFiltersBtn) {
+      clearFiltersBtn.hidden = !hasActiveFilter;
+    }
+
+    if (catalogEmptyStateEl) {
+      catalogEmptyStateEl.hidden = visibleCount > 0;
+    }
+  }
+
+  function resetCatalogFilters() {
+    if (categoryFilterEl) categoryFilterEl.value = 'all';
+    if (colorFilterEl) colorFilterEl.value = 'all';
+    applyCatalogFilters();
+  }
+
+  if (categoryFilterEl) {
+    categoryFilterEl.addEventListener('change', applyCatalogFilters);
+  }
+
+  if (colorFilterEl) {
+    colorFilterEl.addEventListener('change', applyCatalogFilters);
+  }
+
+  if (clearFiltersBtn) {
+    clearFiltersBtn.addEventListener('click', resetCatalogFilters);
+  }
+
+  if (catalogEmptyResetBtn) {
+    catalogEmptyResetBtn.addEventListener('click', resetCatalogFilters);
+  }
+
+  // Estado inicial: Detal activo, badge del carrito, filtros y consulta a la API de tasa BCV
   setPurchaseMode('retail');
   updateCartBadge();
+  applyCatalogFilters();
   fetchBcvRate();
 
   // Actualización periódica automática cada 30 minutos
