@@ -24,11 +24,31 @@
                             class="brand-logo__heart" aria-hidden="true">♥</span></span>
                     <span class="brand-logo__tag">TIENDA DE ROPA</span>
                 </a>
-                <a href="index.html#catalogo" class="nav-link nav-link--catalog">Catálogo</a>
             </div>
 
+            <form class="header__search" role="search" aria-label="Buscar vestidos" action="index.html#catalogo">
+                <input type="search" class="search-input" placeholder="Buscar vestido, corte o color..."
+                    aria-label="Buscar vestido, corte o color" />
+                <button type="submit" class="search-btn" aria-label="Buscar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </form>
+
             <div class="header__actions" aria-label="Acciones de tienda">
-                <button type="button" id="headerCartBtn" class="icon-btn" aria-label="Abrir carrito lateral"
+                <a href="index.html#catalogo" class="icon-btn icon-btn--labeled" aria-label="Catálogo" title="Catálogo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span class="icon-btn__label">Catálogo</span>
+                </a>
+
+                <button type="button" id="headerCartBtn" class="icon-btn icon-btn--labeled" aria-label="Abrir carrito lateral"
                     title="Abrir carrito lateral">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -36,15 +56,17 @@
                         <circle cx="20" cy="21" r="1"></circle>
                         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                     </svg>
+                    <span class="icon-btn__label">Carrito</span>
                 </button>
 
-                <a href="login.html" id="loginIconLink" class="icon-btn" aria-label="Iniciar sesión"
+                <a href="login.html" id="loginIconLink" class="icon-btn icon-btn--labeled" aria-label="Iniciar sesión"
                     title="Iniciar sesión">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M20 21a8 8 0 0 0-16 0"></path>
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg>
+                    <span class="icon-btn__label">Login</span>
                 </a>
             </div>
         </div>
@@ -214,6 +236,170 @@
         </div>
     </aside>
 
+    <!-- Modal de formulario de pago / datos del cliente -->
+    <div class="checkout-overlay" id="checkoutModalOverlay" aria-hidden="true">
+        <div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+            <div class="checkout-modal__header">
+                <div class="checkout-modal__title-group">
+                    <span class="checkout-modal__kicker">Finalizar pedido</span>
+                    <h2 id="checkoutModalTitle" class="checkout-modal__title">Datos del cliente</h2>
+                </div>
+                <div class="checkout-modal__header-right">
+                    <span id="checkoutModalTotal" class="cart-drawer__count">$0,00</span>
+                    <button type="button" id="closeCheckoutBtn" class="cart-drawer__close" aria-label="Cerrar formulario de pago">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                            stroke-linecap="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <form id="checkoutForm" class="checkout-form" novalidate>
+                <div class="checkout-modal__body">
+                    <!-- Nombres -->
+                    <div class="checkout-section">
+                        <h3 class="checkout-section__title">Datos personales</h3>
+                        <div class="checkout-row">
+                            <div class="checkout-field">
+                                <label for="firstName" class="checkout-label">
+                                    Nombre <span class="checkout-required">*</span>
+                                </label>
+                                <input type="text" id="firstName" name="firstName" class="checkout-input"
+                                    placeholder="Ej. Albany" autocomplete="given-name" required />
+                            </div>
+                            <div class="checkout-field">
+                                <label for="middleName" class="checkout-label">
+                                    Segundo nombre <span class="checkout-optional">(opcional)</span>
+                                </label>
+                                <input type="text" id="middleName" name="middleName" class="checkout-input"
+                                    placeholder="Ej. Carolina" autocomplete="additional-name" />
+                            </div>
+                        </div>
+
+                        <div class="checkout-row">
+                            <div class="checkout-field">
+                                <label for="lastName" class="checkout-label">
+                                    Apellido <span class="checkout-required">*</span>
+                                </label>
+                                <input type="text" id="lastName" name="lastName" class="checkout-input"
+                                    placeholder="Ej. Hernández" autocomplete="family-name" required />
+                            </div>
+                            <div class="checkout-field">
+                                <label for="secondLastName" class="checkout-label">
+                                    Segundo apellido <span class="checkout-optional">(opcional)</span>
+                                </label>
+                                <input type="text" id="secondLastName" name="secondLastName" class="checkout-input"
+                                    placeholder="Ej. Arangu" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Identificación -->
+                    <div class="checkout-section">
+                        <h3 class="checkout-section__title">Identificación</h3>
+                        <div class="checkout-row">
+                            <div class="checkout-field">
+                                <label for="clientType" class="checkout-label">
+                                    Tipo de cliente <span class="checkout-required">*</span>
+                                </label>
+                                <select id="clientType" name="clientType" class="checkout-select" required>
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="natural">Natural</option>
+                                    <option value="juridico">Jurídico</option>
+                                    <option value="gubernamental">Gubernamental</option>
+                                    <option value="revendedor">Emprendedor / Revendedor</option>
+                                </select>
+                            </div>
+                            <div class="checkout-field">
+                                <label for="nationality" class="checkout-label">
+                                    Nacionalidad <span class="checkout-required">*</span>
+                                </label>
+                                <select id="nationality" name="nationality" class="checkout-select" required>
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="venezolano">Venezolano</option>
+                                    <option value="extranjero">Extranjero</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="checkout-row">
+                            <div class="checkout-field">
+                                <label for="idDocType" class="checkout-label">
+                                    Documento de identificación <span class="checkout-required">*</span>
+                                </label>
+                                <select id="idDocType" name="idDocType" class="checkout-select" required>
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="cedula">Cédula</option>
+                                    <option value="pasaporte">Pasaporte</option>
+                                </select>
+                            </div>
+                            <div class="checkout-field">
+                                <label for="idDocNumber" class="checkout-label">
+                                    Número de documento <span class="checkout-required">*</span>
+                                </label>
+                                <input type="text" id="idDocNumber" name="idDocNumber" class="checkout-input"
+                                    placeholder="Ej. 28456789" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dirección -->
+                    <div class="checkout-section">
+                        <h3 class="checkout-section__title">Dirección</h3>
+                        <div class="checkout-row">
+                            <div class="checkout-field">
+                                <label for="addressState" class="checkout-label">
+                                    Estado <span class="checkout-required">*</span>
+                                </label>
+                                <select id="addressState" name="state" class="checkout-select" required>
+                                    <option value="">Selecciona un estado</option>
+                                </select>
+                            </div>
+                            <div class="checkout-field">
+                                <label for="addressMunicipality" class="checkout-label">
+                                    Municipio <span class="checkout-required">*</span>
+                                </label>
+                                <select id="addressMunicipality" name="municipality" class="checkout-select" required>
+                                    <option value="">Selecciona un municipio</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="checkout-row">
+                            <div class="checkout-field">
+                                <label for="addressCity" class="checkout-label">
+                                    Ciudad <span class="checkout-required">*</span>
+                                </label>
+                                <select id="addressCity" name="city" class="checkout-select" required>
+                                    <option value="">Selecciona una ciudad</option>
+                                </select>
+                            </div>
+                            <div class="checkout-field">
+                                <label for="addressParish" class="checkout-label">
+                                    Parroquia <span class="checkout-required">*</span>
+                                </label>
+                                <select id="addressParish" name="parish" class="checkout-select" required>
+                                    <option value="">Selecciona una parroquia</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="checkoutFeedback" class="checkout-feedback" role="alert"></p>
+                </div>
+
+                <div class="checkout-modal__footer">
+                    <button type="button" id="cancelCheckoutBtn" class="btn-outline-cart">Cancelar</button>
+                    <button type="submit" id="confirmCheckoutBtn" class="btn-pay checkout-submit-btn">
+                        Confirmar pedido
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         (function () {
             const cartDrawer = document.getElementById('cartDrawer');
@@ -256,6 +442,76 @@
             const fullDiscountFeedback = document.getElementById('fullDiscountFeedback');
             const fullPayBtn = document.getElementById('fullPayOrderBtn');
             const fullPayFeedback = document.getElementById('fullPayFeedback');
+
+            // Referencias del modal de pago
+            const checkoutOverlay = document.getElementById('checkoutModalOverlay');
+            const checkoutForm = document.getElementById('checkoutForm');
+            const checkoutTotalBadge = document.getElementById('checkoutModalTotal');
+            const closeCheckoutBtn = document.getElementById('closeCheckoutBtn');
+            const cancelCheckoutBtn = document.getElementById('cancelCheckoutBtn');
+            const checkoutFeedback = document.getElementById('checkoutFeedback');
+            const stateSelect = document.getElementById('addressState');
+            const municipalitySelect = document.getElementById('addressMunicipality');
+            const citySelect = document.getElementById('addressCity');
+            const parishSelect = document.getElementById('addressParish');
+
+            // Catálogo geográfico (estados de Venezuela + subniveles de referencia)
+            const VENEZUELA_GEO = {
+                Amazonas: { municipalities: ['Atures', 'Atabapo', 'Manapiare'], cities: ['Puerto Ayacucho', 'San Fernando de Atabapo'], parishes: ['Fernando Girón Tovar', 'Luis Alberto Gómez'] },
+                Anzoátegui: { municipalities: ['Simón Bolívar', 'Diego Bautista Urbaneja', 'Sotillo'], cities: ['Barcelona', 'Lechería', 'Puerto La Cruz'], parishes: ['El Carmen', 'San Cristóbal', 'Pozuelos'] },
+                Apure: { municipalities: ['San Fernando', 'Biruaca', 'Páez'], cities: ['San Fernando de Apure', 'Guasdualito'], parishes: ['San Fernando', 'El Recreo', 'Peñalver'] },
+                Aragua: { municipalities: ['Girardot', 'Mario Briceño Iragorry', 'Santiago Mariño'], cities: ['Maracay', 'Turmero', 'Cagua'], parishes: ['Madre María de San José', 'Joaquín Crespo', 'Las Delicias'] },
+                Barinas: { municipalities: ['Barinas', 'Bolívar', 'Socopó'], cities: ['Barinas', 'Barinitas', 'Socopó'], parishes: ['Barinas', 'El Carmen', 'Rómulo Betancourt'] },
+                Bolívar: { municipalities: ['Heres', 'Caroní', 'Piar'], cities: ['Ciudad Bolívar', 'Ciudad Guayana', 'Upata'], parishes: ['Catedral', 'Unare', 'Puerto Ordaz'] },
+                Carabobo: { municipalities: ['Valencia', 'Naguanagua', 'San Diego', 'Puerto Cabello'], cities: ['Valencia', 'Naguanagua', 'San Diego', 'Puerto Cabello'], parishes: ['San José', 'Catedral', 'Naguanagua', 'San Diego'] },
+                Cojedes: { municipalities: ['Ezequiel Zamora', 'Tinaquillo'], cities: ['San Carlos', 'Tinaquillo'], parishes: ['San Carlos de Austria', 'Tinaquillo'] },
+                'Delta Amacuro': { municipalities: ['Tucupita', 'Casacoima'], cities: ['Tucupita', 'Sierra Imataca'], parishes: ['San José', 'Leonardo Ruiz Pineda'] },
+                'Distrito Capital': { municipalities: ['Libertador'], cities: ['Caracas'], parishes: ['El Recreo', 'Chacao', 'La Candelaria', 'San Pedro', 'El Valle'] },
+                Falcón: { municipalities: ['Miranda', 'Carirubana', 'Silva'], cities: ['Coro', 'Punto Fijo', 'Tucacas'], parishes: ['San Antonio', 'San Gabriel', 'Norte'] },
+                Guárico: { municipalities: ['Juan Germán Roscio', 'Infante', 'Miranda'], cities: ['San Juan de los Morros', 'Valle de la Pascua', 'Calabozo'], parishes: ['San Juan de los Morros', 'Valle de la Pascua'] },
+                Lara: { municipalities: ['Iribarren', 'Palavecino', 'Torres', 'Jiménez', 'Crespo'], cities: ['Barquisimeto', 'Cabudare', 'Carora', 'Quíbor', 'Duaca'], parishes: ['Catedral', 'Concepción', 'Juan de Villegas', 'Santa Rosa', 'Unión', 'Cabudare', 'Agua Viva'] },
+                Mérida: { municipalities: ['Libertador', 'Alberto Adriani', 'Campo Elías'], cities: ['Mérida', 'El Vigía', 'Ejido'], parishes: ['El Llano', 'Milla', 'Sagrario', 'Presidente Páez'] },
+                Miranda: { municipalities: ['Chacao', 'Baruta', 'Sucre', 'Guaicaipuro'], cities: ['Caracas', 'Los Teques', 'Guarenas', 'Guatire'], parishes: ['Chacao', 'El Cafetal', 'Petare', 'Los Teques'] },
+                Monagas: { municipalities: ['Maturín', 'Cedeño', 'Bolívar'], cities: ['Maturín', 'Caicara', 'Caripito'], parishes: ['Alto de Los Godos', 'San Simón', 'Las Cocuizas'] },
+                'Nueva Esparta': { municipalities: ['Mariño', 'Maneiro', 'Arismendi'], cities: ['Porlamar', 'Pampatar', 'La Asunción'], parishes: ['Porlamar', 'Aguirre', 'La Asunción'] },
+                Portuguesa: { municipalities: ['Páez', 'Araure', 'Guanare'], cities: ['Acarigua', 'Araure', 'Guanare'], parishes: ['Acarigua', 'Araure', 'Guanare'] },
+                Sucre: { municipalities: ['Sucre', 'Bermúdez', 'Montes'], cities: ['Cumaná', 'Carúpano', 'Cumanacoa'], parishes: ['Altagracia', 'Ayacucho', 'Valentín Valiente'] },
+                Táchira: { municipalities: ['San Cristóbal', 'Cárdenas', 'Junín'], cities: ['San Cristóbal', 'Táriba', 'Rubio'], parishes: ['La Concordia', 'Pedro María Morantes', 'San Juan Bautista'] },
+                Trujillo: { municipalities: ['Valera', 'Trujillo', 'Boconó'], cities: ['Valera', 'Trujillo', 'Boconó'], parishes: ['Juan Ignacio Montilla', 'Mercedes Díaz', 'Matriz'] },
+                'La Guaira': { municipalities: ['Vargas'], cities: ['La Guaira', 'Maiquetía', 'Catia La Mar'], parishes: ['La Guaira', 'Maiquetía', 'Catia La Mar', 'Macuto'] },
+                Yaracuy: { municipalities: ['San Felipe', 'Independencia', 'Peña'], cities: ['San Felipe', 'Yaritagua', 'Chivacoa'], parishes: ['San Felipe', 'Albarico', 'Independencia'] },
+                Zulia: { municipalities: ['Maracaibo', 'San Francisco', 'Cabimas'], cities: ['Maracaibo', 'San Francisco', 'Cabimas'], parishes: ['Olegario Villalobos', 'Coquivacoa', 'Chiquinquirá', 'San Francisco'] },
+            };
+
+            function populateSelect(selectEl, items, placeholder) {
+                selectEl.innerHTML = '';
+                const defaultOpt = document.createElement('option');
+                defaultOpt.value = '';
+                defaultOpt.textContent = placeholder;
+                selectEl.appendChild(defaultOpt);
+
+                items.forEach((label) => {
+                    const opt = document.createElement('option');
+                    opt.value = label;
+                    opt.textContent = label;
+                    selectEl.appendChild(opt);
+                });
+            }
+
+            populateSelect(stateSelect, Object.keys(VENEZUELA_GEO).sort((a, b) => a.localeCompare(b, 'es')), 'Selecciona un estado');
+
+            stateSelect.addEventListener('change', () => {
+                const geo = VENEZUELA_GEO[stateSelect.value];
+                if (!geo) {
+                    populateSelect(municipalitySelect, [], 'Selecciona un municipio');
+                    populateSelect(citySelect, [], 'Selecciona una ciudad');
+                    populateSelect(parishSelect, [], 'Selecciona una parroquia');
+                    return;
+                }
+                populateSelect(municipalitySelect, geo.municipalities, 'Selecciona un municipio');
+                populateSelect(citySelect, geo.cities, 'Selecciona una ciudad');
+                populateSelect(parishSelect, geo.parishes, 'Selecciona una parroquia');
+            });
 
             const DISCOUNT_CODES = {
                 BODYLOVE10: 0.1,
@@ -416,15 +672,19 @@
 
             function renderAll() {
                 const totalUnits = cartItems.reduce((sum, item) => sum + item.qty, 0);
-                const isWholesaleOrder = totalUnits >= 3;
                 let subtotal = 0;
+                let wholesaleItemsCount = 0;
 
                 const drawerHtml = [];
                 const fullHtml = [];
 
                 cartItems.forEach((item) => {
-                    const unitPrice = item.qty >= 3 || isWholesaleOrder ? item.wholesalePrice : item.retailPrice;
-                    const modeText = unitPrice === item.wholesalePrice ? 'al mayor' : 'al detal';
+                    const isWholesaleItem = item.qty >= 3;
+                    if (isWholesaleItem) {
+                        wholesaleItemsCount += 1;
+                    }
+                    const unitPrice = isWholesaleItem ? item.wholesalePrice : item.retailPrice;
+                    const modeText = isWholesaleItem ? 'al mayor' : 'al detal';
                     const lineTotal = unitPrice * item.qty;
                     subtotal += lineTotal;
 
@@ -454,14 +714,17 @@
                     fullModeLabel.textContent = 'Sin prendas';
                     fullTierBadge.textContent = 'Agrega vestidos desde el catálogo';
                     fullTierBadge.classList.remove('cart-tier-pill--wholesale');
-                } else if (isWholesaleOrder) {
+                } else if (wholesaleItemsCount === cartItems.length) {
                     fullModeLabel.textContent = 'Al mayor ($11,50 c/u)';
                     fullTierBadge.textContent = 'Precio al mayor aplicado ($11,50 c/u)';
                     fullTierBadge.classList.add('cart-tier-pill--wholesale');
+                } else if (wholesaleItemsCount > 0) {
+                    fullModeLabel.textContent = 'Mixto (detal y mayor)';
+                    fullTierBadge.textContent = 'Mayor aplicado en referencias con 3 o más uds';
+                    fullTierBadge.classList.add('cart-tier-pill--wholesale');
                 } else {
-                    const remaining = 3 - totalUnits;
                     fullModeLabel.textContent = 'Al detal ($15,00 c/u)';
-                    fullTierBadge.textContent = `Agrega ${remaining} ${remaining === 1 ? 'prenda' : 'prendas'} más para precio al mayor`;
+                    fullTierBadge.textContent = 'Precio al mayor a partir de 3 uds por referencia';
                     fullTierBadge.classList.remove('cart-tier-pill--wholesale');
                 }
 
@@ -547,13 +810,89 @@
                 renderAll();
             }
 
+            function openCheckoutModal() {
+                if (cartItems.length === 0) return;
+                closeCart();
+                checkoutTotalBadge.textContent = fullTotalEl.textContent;
+                checkoutFeedback.style.display = 'none';
+                checkoutFeedback.classList.remove('checkout-feedback--ok');
+                checkoutOverlay.classList.add('checkout-overlay--visible');
+                checkoutOverlay.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                const firstNameInput = document.getElementById('firstName');
+                if (firstNameInput) {
+                    setTimeout(() => firstNameInput.focus(), 60);
+                }
+            }
+
+            function closeCheckoutModal() {
+                checkoutOverlay.classList.remove('checkout-overlay--visible');
+                checkoutOverlay.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            function showCheckoutFeedback(message, isOk) {
+                checkoutFeedback.textContent = message;
+                checkoutFeedback.classList.toggle('checkout-feedback--ok', isOk);
+                checkoutFeedback.style.display = 'block';
+            }
+
             function handlePayClick() {
-                const message = `Pedido listo para procesar por ${fullTotalEl.textContent}.`;
+                openCheckoutModal();
+            }
+
+            checkoutForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                const firstName = document.getElementById('firstName').value.trim();
+                const lastName = document.getElementById('lastName').value.trim();
+                const clientType = document.getElementById('clientType').value;
+                const nationality = document.getElementById('nationality').value;
+                const idDocType = document.getElementById('idDocType').value;
+                const idDocNumber = document.getElementById('idDocNumber').value.trim();
+                const state = stateSelect.value;
+                const municipality = municipalitySelect.value;
+                const city = citySelect.value;
+                const parish = parishSelect.value;
+
+                if (
+                    !firstName ||
+                    !lastName ||
+                    !clientType ||
+                    !nationality ||
+                    !idDocType ||
+                    !idDocNumber ||
+                    !state ||
+                    !municipality ||
+                    !city ||
+                    !parish
+                ) {
+                    showCheckoutFeedback(
+                        'Por favor completa todos los campos obligatorios (*) antes de confirmar tu pedido.',
+                        false
+                    );
+                    return;
+                }
+
+                const middleName = document.getElementById('middleName').value.trim();
+                const secondLastName = document.getElementById('secondLastName').value.trim();
+                const fullName = [firstName, middleName, lastName, secondLastName].filter(Boolean).join(' ');
+                const message = `Pedido confirmado para ${fullName} por ${fullTotalEl.textContent}.`;
+
+                showCheckoutFeedback(message, true);
                 drawerPayFeedback.textContent = message;
                 drawerPayFeedback.style.display = 'block';
                 fullPayFeedback.textContent = message;
                 fullPayFeedback.style.display = 'block';
-            }
+            });
+
+            closeCheckoutBtn.addEventListener('click', closeCheckoutModal);
+            cancelCheckoutBtn.addEventListener('click', closeCheckoutModal);
+            checkoutOverlay.addEventListener('click', (event) => {
+                if (event.target === checkoutOverlay) {
+                    closeCheckoutModal();
+                }
+            });
 
             drawerItemsContainer.addEventListener('click', handleItemAction);
             fullItemsContainer.addEventListener('click', handleItemAction);
@@ -581,8 +920,14 @@
             cartOverlay.addEventListener('click', closeCart);
 
             document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape' && cartDrawer.classList.contains('cart-drawer--open')) {
-                    closeCart();
+                if (event.key === 'Escape') {
+                    if (checkoutOverlay.classList.contains('checkout-overlay--visible')) {
+                        closeCheckoutModal();
+                        return;
+                    }
+                    if (cartDrawer.classList.contains('cart-drawer--open')) {
+                        closeCart();
+                    }
                 }
             });
 

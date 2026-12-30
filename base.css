@@ -179,9 +179,32 @@ button {
   color: var(--blanco);
 }
 
+.header__inner:has(.header__search) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 440px) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.header__inner:has(.header__search) .header__brand-group {
+  justify-self: start;
+}
+
+.header__inner:has(.header__search) .header__search {
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+  margin-inline: auto;
+}
+
+.header__inner:has(.header__search) .header__actions {
+  justify-self: end;
+}
+
 .header__search {
   flex: 1;
-  max-width: 420px;
+  max-width: 440px;
+  margin-inline: auto;
   display: flex;
   align-items: center;
   background-color: var(--blanco);
@@ -246,4 +269,37 @@ button {
 
 .icon-btn:hover {
   background-color: var(--rosa-bodyloveu);
+}
+
+.icon-btn--labeled {
+  width: auto;
+  height: auto;
+  min-width: 58px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.icon-btn__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 820px) {
+  .header__inner:has(.header__search) {
+    display: flex;
+    flex-wrap: wrap;
+    padding-block: 10px;
+    gap: 12px;
   }
+
+  .header__inner:has(.header__search) .header__search {
+    order: 3;
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+}
